@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{var _s=localStorage.getItem("samiti_skin")||localStorage.getItem("samiti_defskin")||"rath";document.documentElement.dataset.skin=_s}catch(e){document.documentElement.dataset.skin="rath"}</script>
 <style>
 :root{
   --paper:#FFFDF7; --surface:#FFFFFF; --ink:#2A1A14; --muted:#75645A; --line:#E9DFCF;
@@ -135,6 +136,105 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .brand{display:flex;gap:12px;align-items:center;min-width:0}
 .logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--head-line,#F2B66B);background:#fff;flex:none}
 @media (max-width:420px){header.top .logo{width:50px;height:50px}}
+/* ===== रूप (skins) ===== */
+.skinbtn{background:transparent;border:1px solid rgba(255,244,230,.55);color:var(--head-ink);border-radius:999px;padding:4px 10px;font-size:.95rem;cursor:pointer;line-height:1.2}
+.hdr-actions{display:flex;gap:6px;align-items:center;flex:none}
+.bnav{display:none}
+.av{display:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px);max-height:85vh;overflow:auto}
+.sheet h3{font-size:1.25rem;margin-bottom:12px}
+.skinopt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px;cursor:pointer;color:var(--ink)}
+.skinopt.on{border-color:var(--ok)}
+.skinopt .sw{width:58px;height:58px;border-radius:12px;flex:none;overflow:hidden;display:grid;grid-template-rows:22px 1fr;border:1px solid var(--line)}
+.skinopt b{display:block;font-size:1.05rem}.skinopt small{color:var(--muted)}
+.moregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moregrid a,.tiles a{display:block;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 4px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;position:relative}
+.moregrid a i,.tiles a i{display:block;font-style:normal;font-size:1.6rem;line-height:1.3}
+.tiles a small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.moregrid a.on{border-color:var(--head);background:var(--haldi-soft)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.tiles a{background:var(--surface)}
+.hero{display:none}
+.searchbox{margin-bottom:10px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fchips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:500;cursor:pointer}
+.fchips button.on{background:var(--head);color:var(--head-ink);border-color:var(--head)}
+
+/* common for new skins */
+:root[data-skin="rath"] nav.tabs,:root[data-skin="saaf"] nav.tabs{display:none!important}
+:root[data-skin="rath"] .bnav,:root[data-skin="saaf"] .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;align-items:stretch;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(env(safe-area-inset-bottom,0px) + 6px)}
+:root[data-skin="rath"] main,:root[data-skin="saaf"] main{padding-bottom:110px}
+:root[data-skin="rath"] .status,:root[data-skin="saaf"] .status{bottom:calc(env(safe-area-inset-bottom,0px) + 86px)}
+.bnav a{flex:1;max-width:96px;text-align:center;color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:600;padding:2px 0;position:relative;background:none;border:0;font-family:inherit;cursor:pointer}
+.bnav a i{display:block;font-style:normal;font-size:1.35rem;line-height:1.5;border-radius:999px;margin:0 auto 1px;width:56px}
+.bnav a.on{color:var(--head)}
+.bnav a.on i{background:var(--haldi-soft)}
+.bnav .badge,.moregrid .badge{position:absolute;top:0;right:calc(50% - 26px);background:var(--due);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;line-height:1.5}
+:root[data-skin="rath"] .hero,:root[data-skin="saaf"] .hero{display:block;margin-bottom:16px;border-radius:22px;padding:18px;position:relative;overflow:hidden}
+.hero .l{font-size:.92rem;opacity:.85}
+.hero .big{font-size:2.9rem;line-height:1.05;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.hero .split{display:flex;gap:8px}
+.hero .split div{flex:1;border-radius:12px;padding:7px 10px;font-size:.8rem}
+.hero .split b{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums}
+:root[data-skin="rath"] .card,:root[data-skin="saaf"] .card,:root[data-skin="rath"] .ledger,:root[data-skin="saaf"] .ledger,:root[data-skin="rath"] form.f,:root[data-skin="saaf"] form.f{border-radius:18px}
+:root[data-skin="rath"] .av,:root[data-skin="saaf"] .av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;font-weight:700;font-size:1.05rem;background:var(--haldi-soft);color:var(--head)}
+
+/* रथ यात्रा */
+:root[data-skin="rath"]{--paper:#FBF6EC;--surface:#FFFFFF;--line:#EADFCB;--head:#8B1E16;--head-ink:#FFF3DC;--head-line:#F2B630;--bahi:#8B1E16;--haldi-soft:#FBE3C4;--ok:#2F6B3A;--ok-soft:#E2F0E3}
+:root[data-skin="rath"] header.top{padding-bottom:16px;position:relative}
+:root[data-skin="rath"] header.top h1{font-size:1.22rem}
+.hero .duev{color:var(--due)}
+:root[data-skin="saaf"] .hero .duev{color:inherit}
+:root[data-skin="rath"] .ledger .row,:root[data-skin="saaf"] .ledger .row{flex-wrap:wrap}
+:root[data-skin="rath"] header.top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;z-index:2;background:
+ linear-gradient(135deg,var(--head) 25%,transparent 25%) -7px 0/14px 14px,
+ linear-gradient(225deg,var(--head) 25%,transparent 25%) -7px 0/14px 14px,
+ repeating-linear-gradient(90deg,#F2B630 0 14px,#1E1410 14px 28px,#F7EFE0 28px 42px,#2F6B3A 42px 56px)}
+:root[data-skin="rath"] main{padding-top:34px}
+:root[data-skin="rath"] .logo{border:3px solid #F2B630}
+:root[data-skin="rath"] .hero{background:var(--surface);border:1px solid var(--line)}
+:root[data-skin="rath"] .hero::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(242,182,48,.25)}
+:root[data-skin="rath"] .hero .big{font-family:"Tiro Devanagari Hindi",Georgia,serif}
+:root[data-skin="rath"] .hero .split div{background:var(--paper);color:var(--muted)}
+:root[data-skin="rath"] .hero .split b{color:var(--ink)}
+
+/* साफ़ और बड़ा */
+:root[data-skin="saaf"]{--paper:#F4F5F2;--surface:#FFFFFF;--ink:#161616;--muted:#5F5F5A;--line:#E1E2DC;--head:#E06A08;--head-ink:#161616;--head-line:#E06A08;--bahi:#161616;--haldi:#E06A08;--haldi-soft:#FFF0E0;--ok:#1E7A3C;--ok-soft:#E2F3E7;--due:#C4291C;--due-soft:#FDE6E3}
+:root[data-skin="saaf"] body{font-size:18.5px}
+:root[data-skin="saaf"] header.top{background:var(--paper);color:var(--ink);padding:14px 0 6px}
+:root[data-skin="saaf"] body::before{background:var(--paper)}
+:root[data-skin="saaf"] header.top h1{font-family:"Mukta",sans-serif;font-weight:700;font-size:1.15rem}
+:root[data-skin="saaf"] header.top .role{color:var(--muted);opacity:1}
+:root[data-skin="saaf"] .logo{border-radius:14px;border:0;width:50px;height:50px}
+:root[data-skin="saaf"] .loginbtn,:root[data-skin="saaf"] .skinbtn{color:var(--ink);border-color:var(--line)}
+:root[data-skin="saaf"] h2{font-family:"Mukta",sans-serif;font-weight:700;font-size:1.25rem}
+:root[data-skin="saaf"] main{padding-top:8px}
+:root[data-skin="saaf"] .hero{background:#E8740C;color:#fff}
+:root[data-skin="saaf"] .hero .big{font-weight:800;letter-spacing:-1px}
+:root[data-skin="saaf"] .hero .split div{background:rgba(255,255,255,.16)}
+:root[data-skin="saaf"] .btn{border-radius:14px;padding:12px 18px}
+:root[data-skin="saaf"] .btn.small{padding:7px 12px}
+:root[data-skin="saaf"] .bnav{left:10px;right:10px;bottom:10px;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+:root[data-skin="saaf"] .bnav a.on{color:#C25A05}
+:root[data-skin="saaf"] .pill.post{background:var(--haldi-soft);color:#9A4300}
+:root[data-skin="saaf"] .fchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:root[data-skin="saaf"] .ledger .row.total .amt{font-family:"Mukta",sans-serif;font-weight:800}
+
+@media (prefers-color-scheme:dark){
+  :root[data-skin="rath"]{--paper:#17100E;--surface:#221815;--ink:#F5EADF;--muted:#B8A698;--line:#3A2A24;--head:#6E140E;--head-ink:#FFEBD0;--bahi:#A32A1F;--haldi-soft:#3A2614;--ok:#6FCB8E;--ok-soft:#173023}
+  :root[data-skin="rath"] .hero .split div{background:#2C201C}
+  :root[data-skin="rath"] .bnav a.on{color:#FFB46B}
+  :root[data-skin="rath"] .pill.post{background:#A32A1F}
+  :root[data-skin="saaf"]{--paper:#121110;--surface:#1D1B19;--ink:#F1EEE8;--muted:#A39C93;--line:#2E2B28;--head:#FF9A3D;--head-ink:#F1EEE8;--bahi:#F1EEE8;--haldi:#FF9A3D;--haldi-soft:#2E2216;--ok:#5CC47E;--ok-soft:#16301F;--due:#FF7A6B;--due-soft:#3A1A16}
+  :root[data-skin="saaf"] .btn{color:#121110}
+  :root[data-skin="saaf"] .btn.ghost,:root[data-skin="saaf"] .btn.danger{color:var(--ink)}
+  :root[data-skin="saaf"] .btn.danger{color:var(--due)}
+  :root[data-skin="saaf"] .hero{background:#FF9A3D;color:#1A1208}
+  :root[data-skin="saaf"] .bnav a.on{color:#FF9A3D}
+  :root[data-skin="saaf"] .pill.post{color:#FFB46B}
+}
+
 #print-area{display:none}
 @media print{
   body>*:not(#print-area){display:none!important}
@@ -157,10 +257,11 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><img id="logo" class="logo" alt="" hidden><div><h1 id="samitiName">समिति का हिसाब</h1><div class="role" id="roleLine">लोड हो रहा है…</div></div></div>
-  <button class="loginbtn" id="loginBtn" type="button" hidden>लॉगआउट</button>
+  <div class="hdr-actions"><button class="skinbtn" id="skinBtn" type="button" aria-label="रूप चुनें">🎨</button><button class="loginbtn" id="loginBtn" type="button" hidden>लॉगआउट</button></div>
 </div></header>
 <nav class="tabs" aria-label="भाग"><div class="wrap" id="tabs"></div></nav>
 <main><div class="wrap" id="app"><p class="muted">हिसाब खुल रहा है…</p></div></main>
+<nav class="bnav" id="bnav" aria-label="मुख्य भाग"></nav>
 <div class="status" id="status" role="status"></div>
 
 <script type="module">
@@ -171,7 +272,7 @@ import { getAuth, initializeAuth, inMemoryPersistence, GoogleAuthProvider, signI
 const MONTHS=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const LOGIN_DOMAIN="samiti-login.app";
 const S={data:null,exists:false,admin:false,user:null,me:null,authReady:false,noAccess:false,loaded:false,error:"",month:curMonth(),monthNow:curMonth(),view:"saransh",
-  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
+  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,mq:"",mf:"all",logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
   req:{months:[],amount:"",method:"नकद",note:"",sent:false}};
 let db,auth,secAuthInst=null,C=window.SAMITI_CONFIG,subs=[];
 
@@ -349,6 +450,7 @@ function renderTabs(){
 // ---------- views ----------
 function viewSaransh(){
   const t=totals();const out=[];
+  out.push(heroCard());{const tg=tileGrid();if(tg)out.push(tg)}
   {const br=backupReminder();if(br)out.push(br)}
   if(S.admin){const mx=Math.max(...partSizes().map(x=>x.pct));if(mx>=80)out.push(h("div",{class:"card",style:"margin-bottom:16px;border-left:5px solid var(--due)"},"⚠️ हिसाब की कोई जगह "+mx+"% भर गई है। सेटिंग में \"जगह कितनी भरी\" देखें।"))}
   out.push(h("section",null,h("div",{class:"ledger"},
@@ -1399,6 +1501,84 @@ function myTasksSection(m){
   return h("section",null,h("h2",null,"मेरी ज़िम्मेदारी के कार्य ("+ls.length+")"),ls.map(taskCard));
 }
 
+// ----- रूप (skins) -----
+const SKINS=[["old","पुराना","अभी वाला: केसरिया पट्टी, ऊपर टैब",["#B0571A","#FFFDF7"]],["rath","रथ यात्रा","लाल रंग, रथ की पट्टी, नीचे बड़े बटन",["#8B1E16","#FBF6EC"]],["saaf","साफ़ और बड़ा","सफ़ेद, बड़े अक्षर, नीचे बड़े बटन",["#E8740C","#F4F5F2"]]];
+const VICON={saransh:"🏠",jama:"💰",anurodh:"📨",sadasya:"👥",kharcha:"🧾",aay:"💵",rokad:"📒",bank:"🏦",rin:"🤝",baithak:"🗓️",karya:"📋",suchna:"📢",mera:"🙏"};
+function currentSkin(){const own=lsGet("samiti_skin");if(own&&SKINS.some(s=>s[0]===own))return own;const def=(S.data&&S.data.defaultSkin)||lsGet("samiti_defskin");return SKINS.some(s=>s[0]===def)?def:"rath"}
+function applySkin(){
+  const sk=currentSkin();const r=document.documentElement;
+  if(r.dataset.skin!==sk)r.dataset.skin=sk;
+  if(S.data&&S.data.defaultSkin)lsSet("samiti_defskin",S.data.defaultSkin);
+  const dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  const col={old:dark?"#8A4214":"#B0571A",rath:dark?"#6E140E":"#8B1E16",saaf:dark?"#121110":"#F4F5F2"}[sk];
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",col));
+}
+function closeSheet(){const x=document.getElementById("sheet");if(x)x.remove()}
+function openSheet(title,body){
+  closeSheet();
+  const bg=h("div",{class:"sheet-bg",id:"sheet",onclick:e=>{if(e.target===bg)closeSheet()}},
+    h("div",{class:"sheet",role:"dialog","aria-label":title},
+      h("div",{style:"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"},h("h3",{style:"margin:0"},title),h("button",{class:"btn small ghost",type:"button",onclick:closeSheet},"बंद करें")),
+      body));
+  document.body.append(bg);
+}
+function openSkinPicker(){
+  const cur=currentSkin();const def=(S.data&&S.data.defaultSkin)||"rath";
+  const opts=SKINS.map(([k,name,desc,[c1,c2]])=>h("button",{class:"skinopt"+(cur===k?" on":""),type:"button",onclick:()=>{lsSet("samiti_skin",k);closeSheet();render(true);toast(name+" रूप लगाया")}},
+    h("span",{class:"sw"},h("span",{style:"background:"+c1}),h("span",{style:"background:"+c2})),
+    h("span",null,h("b",null,name+(cur===k?" ✓":"")),h("small",null,desc))));
+  const body=[h("p",{class:"small muted",style:"margin-top:0"},"यह रूप सिर्फ़ इस फ़ोन में बदलेगा। हिसाब पर कोई असर नहीं।"),...opts];
+  if(S.admin&&S.data)body.push(h("div",{class:"card",style:"margin-top:6px"},
+    h("div",{style:"font-weight:700;margin-bottom:6px"},"सबके लिए शुरुआती रूप (अध्यक्ष)"),
+    h("p",{class:"small muted",style:"margin:0 0 8px"},"जिस सदस्य ने ख़ुद रूप नहीं चुना, उसे यह दिखेगा। अभी: "+(SKINS.find(s=>s[0]===def)||[])[1]),
+    h("div",{class:"actions",style:"justify-content:flex-start"},SKINS.map(([k,name])=>h("button",{class:"btn small "+(def===k?"":"ghost"),type:"button",onclick:()=>{save(d=>{d.defaultSkin=k},"सबके लिए शुरुआती रूप: "+name);closeSheet()}},name)))));
+  openSheet("🎨 रूप चुनें",body);
+}
+function goView(k){closeSheet();if(S.detail)S.detail=null;if(location.hash==="#"+k)render(true);else location.hash=k;window.scrollTo(0,0)}
+function renderBnav(){
+  const nav=document.getElementById("bnav");if(!nav)return;
+  const all=VIEWS();const keys=all.map(x=>x[0]);
+  const prim=limited()?keys:["saransh","jama","sadasya","karya"].filter(k=>keys.includes(k));
+  const rest=all.filter(x=>!prim.includes(x[0]));
+  const lbl=k=>(all.find(x=>x[0]===k)||[k,k])[1];
+  const short={saransh:"सारांश",jama:"जमा",sadasya:"सदस्य",karya:"कार्य",mera:"मेरा हिसाब",anurodh:limited()?"जमा बताएँ":"अनुरोध"};
+  const reqBadge=S.admin&&S.requests.length?String(S.requests.length):"";
+  const items=prim.map(k=>h("a",{href:"#"+k,class:S.view===k?"on":null,"aria-current":S.view===k?"page":null,onclick:e=>{e.preventDefault();goView(k)}},h("i",null,VICON[k]||"•"),short[k]||lbl(k)));
+  if(rest.length){
+    const inRest=rest.some(x=>x[0]===S.view);
+    const more=h("a",{href:"#",class:inRest?"on":null,onclick:e=>{e.preventDefault();openSheet("सभी भाग",h("div",{class:"moregrid"},rest.map(([k,l])=>h("a",{href:"#"+k,class:S.view===k?"on":null,onclick:ev=>{ev.preventDefault();goView(k)}},h("i",null,VICON[k]||"•"),l,k==="anurodh"&&reqBadge?h("span",{class:"badge"},reqBadge):null))))}},
+      h("i",null,"☰"),inRest?lbl(S.view):"और",reqBadge?h("span",{class:"badge"},reqBadge):null);
+    items.push(more);
+  }
+  nav.replaceChildren(...items);
+}
+function heroCard(){
+  const t=totals();const bb=bankBal();const due=(D().members||[]).reduce((a,m)=>a+memberSummary(m).due,0);
+  return h("div",{class:"hero"},
+    h("div",{class:"l"},"समिति के पास कुल पैसा"),h("div",{class:"big"},rs(t.bacha)),
+    h("div",{class:"split"},
+      (bankList().length||bankInfo().name)?h("div",null,"🏦 बैंक में",h("b",null,rs(bb))):null,
+      (bankList().length||bankInfo().name)?h("div",null,"💵 हाथ में",h("b",null,rs(t.bacha-bb))):null,
+      h("div",null,"⏳ लेना बाकी",h("b",{class:"duev"},rs(due)))));
+}
+function tileGrid(){
+  if(currentSkin()!=="rath")return null;
+  const keys=VIEWS().map(x=>x[0]).filter(k=>k!=="saransh");
+  const act=(D().members||[]).filter(m=>memberActiveIn(m,S.monthNow));
+  const nx=(D().meetings||[]).filter(x=>x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const info={
+    jama:act.filter(m=>paidFor(m.id,S.monthNow)>0).length+" / "+act.length,
+    anurodh:S.admin?(S.requests.length?S.requests.length+" नए":"कोई नया नहीं"):"",
+    sadasya:act.length+" सदस्य",
+    kharcha:rs(totals().kharch),aay:rs(totals().aay),
+    rokad:"हिसाब बही",bank:rs(bankBal()),
+    rin:loans().filter(l=>!l.closed).length+" चालू",
+    baithak:nx?dateLabel(nx.date).replace(/ \d{4}$/,""):"तय नहीं",
+    karya:tasks().filter(t=>t.status!=="pura").length+" बाकी",
+    suchna:(D().notices||[]).length+" सूचना"};
+  return h("div",{class:"tiles"},keys.map(k=>h("a",{href:"#"+k,onclick:e=>{e.preventDefault();goView(k)}},h("i",null,VICON[k]||"•"),(VIEWS().find(x=>x[0]===k)||[])[1],h("small",null,info[k]||""))));
+}
+
 // ----- members -----
 function openMember(id){S.detail=id;S.editing=S.leaving=S.rejoining=null;if(S.view!=="sadasya")location.hash="#sadasya";else{render(true)}window.scrollTo(0,0)}
 function canCall(){return S.admin||(!limited()&&D().showCalls!==false)}
@@ -1496,7 +1676,11 @@ function viewSadasya(){
     const withLogin=active.filter(m=>S.logins[m.id]).length;
     out.push(h("p",{class:"card small"},"लॉगिन: "+withLogin+" / "+active.length+" सदस्यों का बना है। हर सदस्य का मोबाइल नंबर डालकर \"लॉगिन बनाएँ\" दबाएँ, फिर \"PIN शेयर करें\" से उन्हें PIN भेजें।"));
   }
-  out.push(h("section",null,h("h2",null,"सदस्य ("+active.length+")"),active.length?h("div",{class:"list"},active.map(memberRow)):h("div",{class:"empty"},"अभी कोई सदस्य नहीं")));
+  const q=(S.mq||"").trim().toLowerCase(),flt=S.mf||"all";
+  const shown=active.filter(m=>(!q||m.name.toLowerCase().includes(q)||(m.phone||"").includes(q))&&(flt==="all"||(flt==="due"&&(memberSummary(m).due>0||memberPenalty(m).baki>0))||(flt==="post"&&m.post)));
+  const sb=h("input",{class:"searchbox",type:"search",placeholder:"🔍 नाम खोजें…",value:S.mq||"",oninput:e=>{S.mq=e.target.value;const pos=e.target.selectionStart;render(true);const n=document.querySelector(".searchbox");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}});
+  const chips=h("div",{class:"fchips"},[["all","सभी"],["due","बाकी वाले"],["post","पदाधिकारी"]].map(([k,l])=>h("button",{type:"button",class:flt===k?"on":null,onclick:()=>{S.mf=k;render(true)}},l)));
+  out.push(h("section",null,h("h2",null,"सदस्य ("+active.length+")"),sb,chips,shown.length?h("div",{class:"list"},shown.map(memberRow)):h("div",{class:"empty"},active.length?"कोई सदस्य नहीं मिला":"अभी कोई सदस्य नहीं")));
   if(gone.length){
     const det=h("details",{open:S.showGone?true:null,ontoggle:e=>{S.showGone=e.target.open}},
       h("summary",{style:"cursor:pointer;font-family:'Tiro Devanagari Hindi',Georgia,serif;font-size:1.2rem;margin-bottom:10px"},"समिति छोड़ चुके सदस्य ("+gone.length+")"),
@@ -1590,6 +1774,7 @@ function memberRow(m){
       normPhone(m.phone).length===10?h("button",{class:"btn small",type:"button",onclick:()=>createLogin(m)},"लॉगिन बनाएँ"):h("span",{class:"meta"},"लॉगिन के लिए पहले \"बदलें\" से मोबाइल डालें"));
   }
   return h("div",{class:"item"+(cur?"":" left")},
+    h("span",{class:"av","aria-hidden":"true"},(m.name||"?").trim().charAt(0)),
     h("div",{class:"main"},h("div",{class:"title"},nameBtn(m),callBtn(m),postPill(m),S.admin&&m.fullAccess&&isCurrent(m)?h("span",{class:"pill ok",style:"margin-left:6px;font-size:.78rem"},"पूरा एक्सेस"):null),h("div",{class:"meta",text:meta+(S.admin&&m.phone?" · "+m.phone:"")}),
       S.admin?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},acts):null,loginLine),
     s.due>0?h("span",{class:"pill due"},rs(s.due)+" बाकी"):h("span",{class:"pill ok"},"साफ़"));
@@ -1873,7 +2058,7 @@ function fieldFocused(){const a=document.activeElement;return a&&document.getEle
 document.addEventListener("focusout",()=>setTimeout(()=>{if(S.deferred&&!fieldFocused()){S.deferred=false;render(true)}},150));
 function render(force){
   if(!force&&fieldFocused()){S.deferred=true;return}
-  S.monthNow=curMonth();
+  S.monthNow=curMonth();applySkin();
   const showName=S.data&&S.data.name;
   document.getElementById("samitiName").textContent=showName||"समिति का हिसाब";
   if(S.data){const lg=S.data.logo||"";if((lsGet("samiti_logo")||"")!==lg)lsSet("samiti_logo",lg)}
@@ -1885,19 +2070,23 @@ function render(force){
   const me=(D().members||[]).find(m=>m.id===S.me);
   document.getElementById("roleLine").textContent=!S.authReady?"लोड हो रहा है…":!S.user?"सिर्फ़ सदस्यों के लिए":S.admin?"आप अध्यक्ष हैं · पूरा अधिकार":me?"नमस्ते, "+me.name:"";
   const app=document.getElementById("app");const tabsEl=document.querySelector("nav.tabs");
-  const plain=nodes=>{tabsEl.style.display="none";app.replaceChildren(...nodes)};
+  const bn=document.getElementById("bnav");
+  const plain=nodes=>{tabsEl.style.display="none";bn.style.visibility="hidden";app.replaceChildren(...nodes)};
   if(S.error)return plain([h("div",{class:"empty"},S.error)]);
   if(!S.authReady)return plain([h("p",{class:"muted"},"खुल रहा है…")]);
   if(!S.user)return plain(viewLogin());
   if(S.noAccess)return plain([h("div",{class:"empty"},"इस खाते से हिसाब देखने की अनुमति नहीं है। अध्यक्ष से संपर्क करें।")]);
   if(!S.loaded)return plain([h("p",{class:"muted"},"हिसाब खुल रहा है…")]);
   if(!S.exists)return plain(viewSetup());
-  readHash();tabsEl.style.display="";renderTabs();
+  readHash();tabsEl.style.display="";bn.style.visibility="";renderTabs();renderBnav();
   const fn={karya:viewKarya,bank:viewBank,rokad:viewRokad,aay:viewAay,rin:viewRin,mera:viewMera,saransh:viewSaransh,jama:viewJama,anurodh:viewAnurodh,sadasya:viewSadasya,kharcha:viewKharcha,baithak:viewBaithak,suchna:viewSuchna}[S.view];
   app.replaceChildren(...dueAlerts(),...fn());
 }
 
 // ---------- boot ----------
+document.getElementById("skinBtn").addEventListener("click",openSkinPicker);
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applySkin())}catch(_){}
+applySkin();
 function stopSubs(){subs.forEach(u=>{try{u()}catch(_){}});subs=[]}
 function startData(){
   S.raw={};S.log=[];
