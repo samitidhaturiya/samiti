@@ -5,7 +5,9 @@
 <meta name="theme-color" content="#B0571A" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#8A4214" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>समिति का हिसाब</title>
+<title>श्री जगन्नाथ समिति</title>
+<meta name="apple-mobile-web-app-title" content="श्री जगन्नाथ समिति">
+<meta name="application-name" content="श्री जगन्नाथ समिति">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪙</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -277,7 +279,7 @@ import { getAuth, initializeAuth, inMemoryPersistence, GoogleAuthProvider, signI
 const MONTHS=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const LOGIN_DOMAIN="samiti-login.app";
 const S={data:null,exists:false,admin:false,user:null,me:null,authReady:false,noAccess:false,loaded:false,error:"",month:curMonth(),monthNow:curMonth(),view:"saransh",
-  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",pollEdit:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
+  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,tipOpen:null,tipAll:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",pollEdit:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
   req:{months:[],amount:"",method:"नकद",note:"",sent:false}};
 let db,auth,secAuthInst=null,C=window.SAMITI_CONFIG,subs=[];
 
@@ -1497,6 +1499,39 @@ function taskForm(t,presetMeeting){
     h("div",{class:"actions",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},isNew?"कार्य जोड़ें":"सेव करें"),
       h("button",{class:"btn ghost",type:"button",onclick:()=>{S.taskEdit=null;S.taskNew=null;render(true)}},"रद्द करें")));
 }
+function reqDate(r){try{const d=r.at&&r.at.toDate?r.at.toDate():new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}catch(_){return today()}}
+function canTip(t){return S.admin||(!!S.me&&(t.who||[]).includes(S.me))}
+function pendingTips(t){return S.admin?[]:(S.voteReqs||[]).filter(r=>r.memberId===S.me&&String((r.months||[])[0])==="tip:"+t.id)}
+async function sendTip(t,text){
+  if(S.admin){const me=S.me||null;S.tipOpen=null;save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y){y.comments=y.comments||[];y.comments.push({by:me,admin:true,date:today(),text})}},"टिप्पणी: "+t.title);return}
+  const m=meMember();if(!m)return;
+  try{await addDoc(collection(db,"requests"),{memberId:m.id,memberName:m.name,months:["tip:"+t.id],amount:1,method:"टिप्पणी",note:text,at:serverTimestamp()});S.tipOpen=null;toast("टिप्पणी भेज दी");render(true)}
+  catch(e){console.error(e);toast("टिप्पणी नहीं भेजी जा सकी, इंटरनेट जाँचें")}
+}
+function tipSection(t){
+  const cs=t.comments||[];const pend=pendingTips(t);const allOpen=S.tipAll===t.id;
+  const shown=allOpen?cs:cs.slice(-3);
+  const box=h("div",{style:"margin-top:8px"});
+  if(cs.length||pend.length){
+    box.append(...[h("div",{class:"small",style:"font-weight:700;margin-bottom:4px"},"💬 टिप्पणियाँ ("+(cs.length+pend.length)+")"),
+      cs.length>3&&!allOpen?h("button",{class:"btn small ghost",type:"button",style:"margin-bottom:4px",onclick:()=>{S.tipAll=t.id;render(true)}},"पुरानी "+(cs.length-3)+" और देखें"):null,
+      ...shown.map(c=>{const i=cs.indexOf(c);return h("div",{class:"small",style:"padding:6px 10px;border-radius:8px;background:var(--card2,rgba(0,0,0,.04));border:1px solid var(--line);margin-bottom:4px;overflow-wrap:anywhere"},
+        h("div",{style:"display:flex;justify-content:space-between;gap:6px"},h("b",{text:(c.by?memberName(c.by):"अध्यक्ष")+(c.admin?" (अध्यक्ष)":"")}),
+          h("span",{class:"muted"},dateLabel(c.date),S.admin?h("button",{type:"button",title:"हटाएँ",style:"border:0;background:none;cursor:pointer;color:var(--due);margin-left:6px",onclick:()=>{if(confirm("यह टिप्पणी हटाएँ?"))save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y&&y.comments)y.comments.splice(i,1)},"टिप्पणी हटाई: "+t.title)}},"✕"):null)),
+        h("div",{style:"white-space:pre-wrap",text:c.text}))}),
+      ...pend.map(r=>h("div",{class:"small muted",style:"padding:6px 10px;border-radius:8px;border:1px dashed var(--line);margin-bottom:4px;overflow-wrap:anywhere"},h("div",{text:"⏳ आपकी टिप्पणी (अध्यक्ष का ऐप खुलते ही सबको दिखेगी)"}),h("div",{style:"white-space:pre-wrap",text:r.note||""})))].filter(Boolean));
+  }
+  if(canTip(t)){
+    if(S.tipOpen===t.id){
+      const ta=h("textarea",{maxlength:"300",placeholder:"जैसे: ठेकेदार से बात हो गई, सोमवार से काम शुरू",style:"min-height:60px"});
+      const cnt=h("span",{class:"small muted"},"0/300");ta.addEventListener("input",()=>{cnt.textContent=ta.value.length+"/300"});
+      box.append(h("form",{class:"f",style:"margin-top:6px",onsubmit:e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;e.submitter&&(e.submitter.disabled=true);sendTip(t,v)}},ta,
+        h("div",{class:"actions",style:"justify-content:flex-start;align-items:center"},h("button",{class:"btn small",type:"submit"},"भेजें"),h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.tipOpen=null;render(true)}},"रद्द"),cnt)));
+      setTimeout(()=>ta.focus(),0);
+    }else box.append(h("button",{class:"btn small ghost",type:"button",style:"margin-top:4px",onclick:()=>{S.tipOpen=t.id;render(true)}},"💬 टिप्पणी लिखें"));
+  }
+  return box.childNodes.length?box:null;
+}
 function taskCard(t){
   if(S.admin&&S.taskEdit===t.id)return taskForm(t);
   const due=taskDue(t);const files=t.files||[];
@@ -1507,7 +1542,8 @@ function taskCard(t){
     h("div",{class:"meta"},t.status==="pura"?"✓ "+dateLabel(t.doneOn||today())+" को पूरा हुआ":due?"📅 "+dateLabel(due)+" तक"+(due<today()?" · "+dayDiff(due,today())+" दिन ऊपर":" · "+dayDiff(today(),due)+" दिन शेष"):"📅 तारीख़ तय नहीं"),
     t.note?h("div",{style:"margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere",text:t.note}):null,
     (t.updates||[]).length?h("div",{class:"small",style:"margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--haldi-soft)"},(t.updates||[]).slice(-3).map(u=>h("div",{text:dateLabel(u.date)+": "+u.text}))):null,
-    files.length?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},files.map((id,i)=>h("button",{class:"btn small ghost",type:"button",onclick:()=>showBill(id,S.admin?()=>{save(d=>{const y=d.tasks.find(z=>z.id===t.id);if(y)y.files=(y.files||[]).filter(f=>f!==id)},"फ़ोटो हटाई");deleteDoc(doc(db,"bills",id)).catch(()=>{})}:null)},"📷 फ़ोटो "+(i+1)))):null);
+    files.length?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},files.map((id,i)=>h("button",{class:"btn small ghost",type:"button",onclick:()=>showBill(id,S.admin?()=>{save(d=>{const y=d.tasks.find(z=>z.id===t.id);if(y)y.files=(y.files||[]).filter(f=>f!==id)},"फ़ोटो हटाई");deleteDoc(doc(db,"bills",id)).catch(()=>{})}:null)},"📷 फ़ोटो "+(i+1)))):null,
+    tipSection(t));
   if(S.admin){
     const st=h("span",{class:"meta"});
     const fi=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true,onchange:async ev=>{const fl=[...ev.target.files];if(!fl.length)return;
@@ -1892,7 +1928,7 @@ function pollEditForm(p){
     h("label",{style:"display:flex;gap:8px;align-items:center;color:var(--ink)"},names,"किसने क्या चुना, यह सबको दिखे"),
     h("div",{class:"actions",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},"सेव करें"),h("button",{class:"btn ghost",type:"button",onclick:()=>{S.pollEdit=null;render(true)}},"रद्द करें")));
 }
-function isVoteReq(r){return String((r.months||[])[0]||"").startsWith("vote:")}
+function isVoteReq(r){const k=String((r.months||[])[0]||"");return k.startsWith("vote:")||k.startsWith("tip:")}
 function pollOpen(p){return !p.closed&&(!p.closes||p.closes>=today())}
 function myPendingVote(p){const r=(S.voteReqs||[]).filter(r=>r.memberId===S.me&&String((r.months||[])[0]).startsWith("vote:"+p.id+":")).pop();return r?+String(r.months[0]).split(":")[2]:null}
 async function castVote(p,i){
@@ -1904,7 +1940,12 @@ async function castVote(p,i){
 function processVotes(){
   if(!S.admin||!S.data||S.votesBusy)return;const q=(S.voteReqs||[]).filter(r=>!S.voteDone.has(r.id));if(!q.length)return;
   S.votesBusy=true;q.forEach(r=>S.voteDone.add(r.id));
-  save(d=>{for(const r of q){const [,pid,ix]=String(r.months[0]).split(":");const x=(d.polls||[]).find(z=>z.id===pid);if(x&&pollOpen(x)&&x.opts[+ix]!=null){x.votes=x.votes||{};x.votes[r.memberId]=+ix}}},q.length+" मत गिने गए")
+  const nv=q.filter(r=>String(r.months[0]).startsWith("vote:")).length,nt=q.length-nv;
+  save(d=>{for(const r of q){const k=String(r.months[0]);
+    if(k.startsWith("tip:")){const y=(d.tasks||[]).find(z=>z.id===k.slice(4));const tx=String(r.note||"").trim().slice(0,300);
+      if(y&&tx&&(y.who||[]).includes(r.memberId)){y.comments=y.comments||[];if(!y.comments.some(c=>c.rid===r.id))y.comments.push({rid:r.id,by:r.memberId,date:reqDate(r),text:tx})}continue}
+    const [,pid,ix]=k.split(":");const x=(d.polls||[]).find(z=>z.id===pid);if(x&&pollOpen(x)&&x.opts[+ix]!=null){x.votes=x.votes||{};x.votes[r.memberId]=+ix}}},
+    [nv?nv+" मत गिने गए":"",nt?nt+" टिप्पणी कार्यों में जुड़ीं":""].filter(Boolean).join(", "))
     .then(()=>Promise.all(q.map(r=>deleteDoc(doc(db,"requests",r.id)).catch(()=>{})))).finally(()=>{S.votesBusy=false});
 }
 function pollShareText(p){const v=p.votes||{};const n=Object.keys(v).length;

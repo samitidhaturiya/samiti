@@ -1,5 +1,5 @@
 // समिति ऐप: होम स्क्रीन के लिए। हमेशा नया वर्ज़न पहले, इंटरनेट न हो तो पिछला।
-const CACHE = "samiti-v1";
+const CACHE = "samiti-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
