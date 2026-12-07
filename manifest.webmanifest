@@ -1,0 +1,16 @@
+{
+  "name": "श्री जगन्नाथ समग्र ग्राम विकास समिति धतुरिया",
+  "short_name": "समिति धतुरिया",
+  "description": "समिति का हिसाब",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF6EC",
+  "theme_color": "#8B1E16",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
