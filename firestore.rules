@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // नीचे अपना Gmail पता डालें (config.js वाला ही)
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == "aapka-email@gmail.com";
+    }
+    // सदस्य = जिसका लॉगिन अध्यक्ष ने बनाया हो
+    function isMember() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/access/$(request.auth.uid));
+    }
+    function myMember() {
+      return get(/databases/$(database)/documents/access/$(request.auth.uid)).data.memberId;
+    }
+    // पूरा एक्सेस वाला सदस्य
+    function isFull() {
+      return isMember()
+        && get(/databases/$(database)/documents/access/$(request.auth.uid)).data.get('full', false) == true;
+    }
+
+    // समिति का पूरा हिसाब: अध्यक्ष और पूरे एक्सेस वाले सदस्य।
+    // बाकी सदस्य सिर्फ़ फ़ोटो, सूचना और मतदान देख सकते हैं।
+    match /samiti/{docId} {
+      allow read: if isAdmin() || isFull()
+        || (isMember() && docId in ['logo', 'photos', 'polls', 'notices']);
+      allow write: if isAdmin();
+    }
+
+    // हर सदस्य का अपना पन्ना (सिर्फ़ उसका हिसाब): वही सदस्य देख सकता है
+    match /pub/{memberId} {
+      allow read: if isAdmin() || (isMember() && myMember() == memberId);
+      allow write: if isAdmin();
+    }
+
+    // खर्च के बिल
+    match /bills/{billId} {
+      allow get: if isAdmin() || isMember();
+      allow list: if isAdmin() || isFull();
+      allow create, update: if isAdmin() && request.resource.data.data.size() < 1000000;
+      // सदस्य अपने कार्य की फ़ोटो भेज सकते हैं (छोटी फ़ोटो, सिर्फ़ अपने नाम से)
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['data','expenseId','at','by'])
+        && request.resource.data.by == myMember()
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 450000
+        && request.resource.data.expenseId is string
+        && request.resource.data.expenseId.matches('tip:.*');
+      allow delete: if isAdmin();
+    }
+
+    // किस लॉगिन को अनुमति है (सिर्फ़ अध्यक्ष बनाते हैं)
+    match /access/{userId} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == userId);
+      allow write: if isAdmin();
+    }
+
+    // सदस्यों के PIN: सिर्फ़ अध्यक्ष
+    match /private/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // "पैसे जमा कर दिए" की सूचना: सदस्य सिर्फ़ अपने नाम से भेज और देख सकते हैं
+    match /requests/{reqId} {
+      allow read: if isAdmin() || (isMember() && resource.data.memberId == myMember());
+      allow update, delete: if isAdmin();
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['memberId','memberName','months','amount','method','note','at'])
+        && request.resource.data.memberId == myMember()
+        && request.resource.data.months is list
+        && request.resource.data.months.size() > 0
+        && request.resource.data.months.size() <= 36
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 100000
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 300
+        && request.resource.data.at == request.time;
+    }
+  }
+}

@@ -185,6 +185,9 @@ summary.btn::marker{content:""}
 .hero .split div{flex:1;border-radius:12px;padding:7px 10px;font-size:.8rem}
 .hero .split b{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums}
 :root[data-skin="rath"] .card,:root[data-skin="saaf"] .card,:root[data-skin="rath"] .ledger,:root[data-skin="saaf"] .ledger,:root[data-skin="rath"] form.f,:root[data-skin="saaf"] form.f{border-radius:18px}
+.av.ph,img.av{display:block!important;width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.avbig{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--haldi-soft)}
+.avs{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:5px}
 :root[data-skin="rath"] .av,:root[data-skin="saaf"] .av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;font-weight:700;font-size:1.05rem;background:var(--haldi-soft);color:var(--head)}
 
 /* रथ यात्रा */
@@ -256,6 +259,18 @@ summary.btn::marker{content:""}
   #print-area th,#print-area td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
   #print-area th{background:#f3e6d8}
   #print-area .r{text-align:right}
+  #print-area .pbreak{page-break-after:always;break-after:page}
+  #print-area .pbook table{font-size:10px} #print-area .pbook th,#print-area .pbook td{padding:2px 4px}
+  #print-area .pcols{display:flex;gap:8px;align-items:flex-start} #print-area .pcols table{flex:1}
+  #print-area .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+  #print-area .pbox{border:1px solid #999;border-radius:6px;padding:4px 6px} #print-area .pbox small{display:block;font-size:9.5px;color:#444} #print-area .pbox b{font-size:13px}
+  #print-area .pbox.bad b{color:#B3261E} #print-area .pbox.good b{color:#2F7A4A}
+  #print-area .pmem{display:flex;gap:12px;align-items:center;margin:8px 0}
+  #print-area .pmem img{width:70px;height:70px;border-radius:8px;object-fit:cover;border:1px solid #999}
+  #print-area tr.due td{background:#fdecea}
+  #print-area .psign{display:flex;justify-content:space-between;gap:20px;margin-top:40px;text-align:center}
+  #print-area .psign>div{flex:1}
+  #print-area .psign .sl{border-top:1px solid #000;margin-bottom:4px;height:1px}
   @page{margin:12mm}
 }
 </style>
@@ -274,12 +289,12 @@ summary.btn::marker{content:""}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, collection, onSnapshot, setDoc, getDoc, addDoc, deleteDoc, query, where, orderBy, serverTimestamp, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, initializeAuth, inMemoryPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, initializeAuth, inMemoryPersistence, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const MONTHS=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const LOGIN_DOMAIN="samiti-login.app";
 const S={data:null,exists:false,admin:false,user:null,me:null,authReady:false,noAccess:false,loaded:false,error:"",month:curMonth(),monthNow:curMonth(),view:"saransh",
-  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,tipOpen:null,tipAll:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",pollEdit:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
+  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,tipOpen:null,pinOpen:false,full:false,accFull:{},pubHash:{},loginsLoaded:false,pinBusy:false,tipAll:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",pollEdit:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
   req:{months:[],amount:"",method:"नकद",note:"",sent:false}};
 let db,auth,secAuthInst=null,C=window.SAMITI_CONFIG,subs=[];
 
@@ -353,7 +368,7 @@ function totals(){
 function mainRef(){return doc(db,"samiti","main")}
 
 // ---------- storage: split into several docs ----------
-const PARTS=["logo","expenses","incomes","meetings","notices","loans","bank","tasks","funds","polls","docs"];
+const PARTS=["logo","expenses","incomes","meetings","notices","loans","bank","tasks","funds","polls","docs","photos"];
 const DOC_LIMIT=1000000;
 function partRef(p){return doc(db,"samiti",p)}
 function mainOnly(d){const m=Object.assign({},d);for(const p of PARTS)delete m[p];return m}
@@ -366,7 +381,7 @@ function rebuild(){
 function bytes(o){try{return new TextEncoder().encode(JSON.stringify(o)).length}catch(_){return 0}}
 function partSizes(){
   const d=S.data||{};const out=[["मुख्य",bytes(mainOnly(d))]];
-  const L={logo:"फ़ोटो",expenses:"खर्च",incomes:"आय",meetings:"बैठक",notices:"सूचना",loans:"ऋण",bank:"बैंक",tasks:"कार्य",funds:"चंदा",polls:"मतदान",docs:"दस्तावेज़"};
+  const L={logo:"फ़ोटो",expenses:"खर्च",incomes:"आय",meetings:"बैठक",notices:"सूचना",loans:"ऋण",bank:"बैंक",tasks:"कार्य",funds:"चंदा",polls:"मतदान",docs:"दस्तावेज़",photos:"सदस्य फ़ोटो"};
   for(const p of PARTS)out.push([L[p],bytes({v:d[p]==null?null:d[p]})]);
   return out.map(([n,b])=>({name:n,bytes:b,pct:Math.min(100,Math.round(b/DOC_LIMIT*1000)/10)}));
 }
@@ -434,6 +449,22 @@ async function uploadBill(file,expenseId){
   S.billCache[id]=data;
   return id;
 }
+async function avatarData(file,size=160){
+  const url=URL.createObjectURL(file);
+  try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+    const c=document.createElement("canvas");c.width=c.height=size;const ctx=c.getContext("2d");
+    const sd=Math.min(img.width,img.height);ctx.fillStyle="#fff";ctx.fillRect(0,0,size,size);
+    ctx.drawImage(img,(img.width-sd)/2,(img.height-sd)/2,sd,sd,0,0,size,size);
+    return c.toDataURL("image/jpeg",0.75)}finally{URL.revokeObjectURL(url)}
+}
+function memberPhoto(id){return id?(D().photos||{})[id]||null:null}
+function avatarEl(m,cls){const ph=memberPhoto(m&&m.id);return ph?h("img",{class:cls||"av ph",src:ph,alt:""}):(cls==="avbig"?null:h("span",{class:"av","aria-hidden":"true"},((m&&m.name)||"?").trim().charAt(0)))}
+async function uploadTipPhoto(file,taskId,memberId){
+  const data=await compressImage(file,1200,350000);
+  const id=uid()+uid();
+  await setDoc(doc(db,"bills",id),{data,expenseId:"tip:"+taskId,at:Date.now(),by:memberId});
+  S.billCache[id]=data;return id;
+}
 async function showBill(id,onDelete){
   const bar=h("div",{class:"bar"},h("button",{class:"btn",type:"button",onclick:()=>modal.remove()},"बंद करें"));
   if(onDelete)bar.append(confirmBtn("यह फ़ोटो हटाएँ","danger",()=>{modal.remove();onDelete()}));
@@ -449,8 +480,8 @@ async function showBill(id,onDelete){
 
 // ---------- routing ----------
 function meMember(){return (D().members||[]).find(m=>m.id===S.me)}
-function limited(){if(S.admin)return false;const m=meMember();return !(m&&m.fullAccess)}
-const VIEWS=()=>limited()?[["mera","मेरा हिसाब"],["anurodh","पैसे जमा बताएँ"],["matdan","मतदान"]]:[["saransh","सारांश"],["jama","मासिक जमा"],["anurodh",S.admin?"अनुरोध":"पैसे जमा बताएँ"],["sadasya","सदस्य"],["kharcha","खर्च"],["aay","आय"],...(canRokad()?[["rokad","रोकड़ बही"]]:[]),["bank","बैंक"],["rin","ऋण"],["baithak","बैठक"],["karya","कार्य"],["suchna","सूचना"],["chanda","चंदा"],["matdan","मतदान"],["dastavez","दस्तावेज़"],["varsh","साल का हिसाब"]];
+function limited(){if(S.admin)return false;return !S.full}
+const VIEWS=()=>limited()?[["mera","मेरा हिसाब"],["anurodh","पैसे जमा बताएँ"],["suchna","सूचना"],["matdan","मतदान"]]:[["saransh","सारांश"],["jama","मासिक जमा"],["anurodh",S.admin?"अनुरोध":"पैसे जमा बताएँ"],["sadasya","सदस्य"],["kharcha","खर्च"],["aay","आय"],...(canRokad()?[["rokad","रोकड़ बही"]]:[]),["bank","बैंक"],["rin","ऋण"],["baithak","बैठक"],["karya","कार्य"],["suchna","सूचना"],["chanda","चंदा"],["matdan","मतदान"],["dastavez","दस्तावेज़"],["varsh","साल का हिसाब"]];
 function readHash(){const v=(location.hash||"").slice(1);S.view=VIEWS().some(x=>x[0]===v)?v:VIEWS()[0][0]}
 window.addEventListener("hashchange",()=>{const prev=S.view;readHash();if(S.view!=="sadasya")S.detail=null;else if(prev==="sadasya"&&!S._keep)S.detail=null;render(true);window.scrollTo(0,0)});
 function renderTabs(){
@@ -465,6 +496,7 @@ function renderTabs(){
 // ---------- views ----------
 function viewSaransh(){
   const t=totals();const out=[];
+  {const nc=newsCard();if(nc)out.push(nc)}
   {const ic=installCard();if(ic)out.push(ic)}
   out.push(heroCard());{const tg=tileGrid();if(tg)out.push(tg)}
   {const br=backupReminder();if(br)out.push(br)}
@@ -804,7 +836,7 @@ async function createLogin(m){
     const pin=genPin();const a=secAuth();
     const cred=await createUserWithEmailAndPassword(a,emailFor(phone),pin);
     const uidv=cred.user.uid;await signOut(a);
-    await setDoc(doc(db,"access",uidv),{memberId:m.id,phone});
+    const fl=!!m.fullAccess&&isCurrent(m);await setDoc(doc(db,"access",uidv),{memberId:m.id,phone,full:fl});S.accFull[uidv]=fl;
     await saveLogins(Object.assign({},S.logins,{[m.id]:{phone,pin,uid:uidv}}));
     toast(m.name+" का लॉगिन बन गया");
   }catch(e){console.error(e);toast(authErr(e))}
@@ -825,7 +857,7 @@ async function removeLogin(m,quiet){
   const l=S.logins[m.id];if(!l)return;
   S.busy[m.id]=true;if(!quiet)render(true);
   try{
-    await deleteDoc(doc(db,"access",l.uid));
+    await deleteDoc(doc(db,"access",l.uid));deleteDoc(doc(db,"pub",m.id)).catch(()=>{});delete S.pubHash[m.id];delete S.accFull[l.uid];
     try{const a=secAuth();const cred=await signInWithEmailAndPassword(a,emailFor(l.phone),l.pin);await deleteUser(cred.user)}catch(_){}
     const next=Object.assign({},S.logins);delete next[m.id];await saveLogins(next);
     if(!quiet)toast(m.name+" का लॉगिन बंद किया");
@@ -1502,12 +1534,20 @@ function taskForm(t,presetMeeting){
 function reqDate(r){try{const d=r.at&&r.at.toDate?r.at.toDate():new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}catch(_){return today()}}
 function canTip(t){return S.admin||(!!S.me&&(t.who||[]).includes(S.me))}
 function pendingTips(t){return S.admin?[]:(S.voteReqs||[]).filter(r=>r.memberId===S.me&&String((r.months||[])[0])==="tip:"+t.id)}
-async function sendTip(t,text){
-  if(S.admin){const me=S.me||null;S.tipOpen=null;save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y){y.comments=y.comments||[];y.comments.push({by:me,admin:true,date:today(),text})}},"टिप्पणी: "+t.title);return}
+async function sendTip(t,text,files,done,btn){
+  files=(files||[]).slice(0,3);
+  const step=x=>{if(btn)btn.textContent=x};
+  if(S.admin){let ids=[];
+    try{for(let i=0;i<files.length;i++){step("फ़ोटो "+(i+1)+"/"+files.length+"…");ids.push(await uploadBill(files[i],"task:"+t.id))}}catch(_){toast("फ़ोटो अपलोड नहीं हुई");if(btn){btn.disabled=false;step("भेजें")}return}
+    const me=S.me||null;S.tipOpen=null;save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y){y.comments=y.comments||[];y.comments.push(Object.assign({by:me,admin:true,date:today(),text},ids.length?{photos:ids}:{}))}},"टिप्पणी: "+t.title);return}
   const m=meMember();if(!m)return;
-  try{await addDoc(collection(db,"requests"),{memberId:m.id,memberName:m.name,months:["tip:"+t.id],amount:1,method:"टिप्पणी",note:text,at:serverTimestamp()});S.tipOpen=null;toast("टिप्पणी भेज दी");render(true)}
-  catch(e){console.error(e);toast("टिप्पणी नहीं भेजी जा सकी, इंटरनेट जाँचें")}
+  try{const ids=[];for(let i=0;i<files.length;i++){step("फ़ोटो "+(i+1)+"/"+files.length+"…");ids.push(await uploadTipPhoto(files[i],t.id,m.id))}
+    step("भेज रहे हैं…");
+    await addDoc(collection(db,"requests"),{memberId:m.id,memberName:m.name,months:["tip:"+t.id,...ids.map(x=>"ph:"+x),...(done?["done"]:[])],amount:1,method:"टिप्पणी",note:text,at:serverTimestamp()});
+    S.tipOpen=null;toast(done?"काम पूरा होने की सूचना भेज दी":"टिप्पणी भेज दी");render(true)}
+  catch(e){console.error(e);if(btn){btn.disabled=false;step("भेजें")}toast("टिप्पणी नहीं भेजी जा सकी, इंटरनेट जाँचें")}
 }
+function photoBtns(ids,onDel){return (ids||[]).length?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:4px;gap:4px"},ids.map((id,i)=>h("button",{class:"btn small ghost",type:"button",style:"padding:2px 10px",onclick:()=>showBill(id,onDel?()=>onDel(id):null)},"📷 "+(i+1)))):null}
 function tipSection(t){
   const cs=t.comments||[];const pend=pendingTips(t);const allOpen=S.tipAll===t.id;
   const shown=allOpen?cs:cs.slice(-3);
@@ -1516,22 +1556,32 @@ function tipSection(t){
     box.append(...[h("div",{class:"small",style:"font-weight:700;margin-bottom:4px"},"💬 टिप्पणियाँ ("+(cs.length+pend.length)+")"),
       cs.length>3&&!allOpen?h("button",{class:"btn small ghost",type:"button",style:"margin-bottom:4px",onclick:()=>{S.tipAll=t.id;render(true)}},"पुरानी "+(cs.length-3)+" और देखें"):null,
       ...shown.map(c=>{const i=cs.indexOf(c);return h("div",{class:"small",style:"padding:6px 10px;border-radius:8px;background:var(--card2,rgba(0,0,0,.04));border:1px solid var(--line);margin-bottom:4px;overflow-wrap:anywhere"},
-        h("div",{style:"display:flex;justify-content:space-between;gap:6px"},h("b",{text:(c.by?memberName(c.by):"अध्यक्ष")+(c.admin?" (अध्यक्ष)":"")}),
-          h("span",{class:"muted"},dateLabel(c.date),S.admin?h("button",{type:"button",title:"हटाएँ",style:"border:0;background:none;cursor:pointer;color:var(--due);margin-left:6px",onclick:()=>{if(confirm("यह टिप्पणी हटाएँ?"))save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y&&y.comments)y.comments.splice(i,1)},"टिप्पणी हटाई: "+t.title)}},"✕"):null)),
-        h("div",{style:"white-space:pre-wrap",text:c.text}))}),
-      ...pend.map(r=>h("div",{class:"small muted",style:"padding:6px 10px;border-radius:8px;border:1px dashed var(--line);margin-bottom:4px;overflow-wrap:anywhere"},h("div",{text:"⏳ आपकी टिप्पणी (अध्यक्ष का ऐप खुलते ही सबको दिखेगी)"}),h("div",{style:"white-space:pre-wrap",text:r.note||""})))].filter(Boolean));
+        h("div",{style:"display:flex;justify-content:space-between;gap:6px"},h("b",null,memberPhoto(c.by)?h("img",{class:"avs",src:memberPhoto(c.by),alt:""}):null,(c.by?memberName(c.by):"अध्यक्ष")+(c.admin?" (अध्यक्ष)":"")),
+          h("span",{class:"muted"},dateLabel(c.date),S.admin?h("button",{type:"button",title:"हटाएँ",style:"border:0;background:none;cursor:pointer;color:var(--due);margin-left:6px",onclick:()=>{if(confirm("यह टिप्पणी हटाएँ?")){save(d=>{const y=(d.tasks||[]).find(z=>z.id===t.id);if(y&&y.comments)y.comments.splice(i,1)},"टिप्पणी हटाई: "+t.title);(c.photos||[]).forEach(id=>deleteDoc(doc(db,"bills",id)).catch(()=>{}))}}},"✕"):null)),
+        c.done?h("div",{style:"color:var(--ok);font-weight:700"},"✅ काम पूरा होने की सूचना"):null,
+        c.text?h("div",{style:"white-space:pre-wrap",text:c.text}):null,photoBtns(c.photos))}),
+      ...pend.map(r=>h("div",{class:"small muted",style:"padding:6px 10px;border-radius:8px;border:1px dashed var(--line);margin-bottom:4px;overflow-wrap:anywhere"},h("div",{text:"⏳ आपकी टिप्पणी (अध्यक्ष का ऐप खुलते ही सबको दिखेगी)"}),h("div",{style:"white-space:pre-wrap",text:r.note||""}),(r.months||[]).includes("done")?h("div",null,"✅ काम पूरा होने की सूचना"):null,(r.months||[]).filter(x=>String(x).startsWith("ph:")).length?h("div",null,"📷 "+(r.months||[]).filter(x=>String(x).startsWith("ph:")).length+" फ़ोटो"):null))].filter(Boolean));
   }
   if(canTip(t)){
     if(S.tipOpen===t.id){
       const ta=h("textarea",{maxlength:"300",placeholder:"जैसे: ठेकेदार से बात हो गई, सोमवार से काम शुरू",style:"min-height:60px"});
       const cnt=h("span",{class:"small muted"},"0/300");ta.addEventListener("input",()=>{cnt.textContent=ta.value.length+"/300"});
-      box.append(h("form",{class:"f",style:"margin-top:6px",onsubmit:e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;e.submitter&&(e.submitter.disabled=true);sendTip(t,v)}},ta,
-        h("div",{class:"actions",style:"justify-content:flex-start;align-items:center"},h("button",{class:"btn small",type:"submit"},"भेजें"),h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.tipOpen=null;render(true)}},"रद्द"),cnt)));
+      const fi=h("input",{type:"file",accept:"image/*",multiple:true});
+      const fnote=h("span",{class:"small muted"},"ज़्यादा से ज़्यादा 3 फ़ोटो");
+      fi.addEventListener("change",()=>{if(fi.files.length>3){fnote.textContent="⚠️ सिर्फ़ पहली 3 फ़ोटो जाएँगी";fnote.style.color="var(--due)"}else{fnote.textContent=fi.files.length?fi.files.length+" फ़ोटो चुनी":"ज़्यादा से ज़्यादा 3 फ़ोटो";fnote.style.color=""}});
+      const dn=h("input",{type:"checkbox"});const sb=h("button",{class:"btn small",type:"submit"},"भेजें");
+      box.append(h("form",{class:"f",style:"margin-top:6px",onsubmit:e=>{e.preventDefault();const v=ta.value.trim();const fl=[...fi.files];
+          if(!v&&!fl.length&&!dn.checked){toast("कुछ लिखें या फ़ोटो चुनें");return}
+          sb.disabled=true;sendTip(t,v,fl,S.admin?false:dn.checked,sb)}},ta,
+        h("label",null,"📷 काम की फ़ोटो (ज़रूरी नहीं)",fi,fnote),
+        S.admin||t.status==="pura"?null:h("label",{style:"display:flex;gap:8px;align-items:center;color:var(--ink)"},dn,"✅ काम पूरा हो गया (अध्यक्ष जाँच कर पूरा मानेंगे)"),
+        h("div",{class:"actions",style:"justify-content:flex-start;align-items:center"},sb,h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.tipOpen=null;render(true)}},"रद्द"),cnt)));
       setTimeout(()=>ta.focus(),0);
     }else box.append(h("button",{class:"btn small ghost",type:"button",style:"margin-top:4px",onclick:()=>{S.tipOpen=t.id;render(true)}},"💬 टिप्पणी लिखें"));
   }
   return box.childNodes.length?box:null;
 }
+function taskPhotoIds(t){return [...(t.files||[]),...(t.comments||[]).flatMap(c=>c.photos||[])]}
 function taskCard(t){
   if(S.admin&&S.taskEdit===t.id)return taskForm(t);
   const due=taskDue(t);const files=t.files||[];
@@ -1544,6 +1594,11 @@ function taskCard(t){
     (t.updates||[]).length?h("div",{class:"small",style:"margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--haldi-soft)"},(t.updates||[]).slice(-3).map(u=>h("div",{text:dateLabel(u.date)+": "+u.text}))):null,
     files.length?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},files.map((id,i)=>h("button",{class:"btn small ghost",type:"button",onclick:()=>showBill(id,S.admin?()=>{save(d=>{const y=d.tasks.find(z=>z.id===t.id);if(y)y.files=(y.files||[]).filter(f=>f!==id)},"फ़ोटो हटाई");deleteDoc(doc(db,"bills",id)).catch(()=>{})}:null)},"📷 फ़ोटो "+(i+1)))):null,
     tipSection(t));
+  if(S.admin&&t.status!=="pura"){const dc=(t.comments||[]).filter(c=>c.done).pop();
+    if(dc)card.append(h("div",{style:"margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--ok-soft);display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"},
+      h("span",{text:"✅ "+memberName(dc.by)+" ने "+dateLabel(dc.date)+" को बताया कि काम पूरा हो गया"}),
+      h("button",{class:"btn small okb",type:"button",onclick:()=>save(d=>{const y=d.tasks.find(z=>z.id===t.id);if(y){y.status="pura";y.doneOn=today()}},t.title+": पूरा")},"पूरा मानें")))}
+  if(S.admin&&t.expenseId){const ex=(D().expenses||[]).find(e=>e.id===t.expenseId);if(ex)card.append(h("div",{class:"meta",style:"margin-top:6px"},"🧾 खर्च में लिखा: "+rs(ex.amount)+" ("+dateLabel(ex.date)+")"))}
   if(S.admin){
     const st=h("span",{class:"meta"});
     const fi=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true,onchange:async ev=>{const fl=[...ev.target.files];if(!fl.length)return;
@@ -1559,7 +1614,7 @@ function taskCard(t){
       h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.taskNote=t.id;render(true)}},"📝 प्रगति लिखें"),
       fi,h("button",{class:"btn small ghost",type:"button",onclick:()=>fi.click()},"📎 फ़ोटो"),
       h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.taskEdit=t.id;render(true)}},"सुधारें"),
-      confirmBtn("हटाएँ","danger",()=>{save(d=>{d.tasks=(d.tasks||[]).filter(z=>z.id!==t.id)},"कार्य हटाया: "+t.title);files.forEach(id=>deleteDoc(doc(db,"bills",id)).catch(()=>{}))}),st));
+      confirmBtn("हटाएँ","danger",()=>{const kept=new Set(t.expenseId?(((D().expenses||[]).find(e=>e.id===t.expenseId)||{}).bills||[]):[]);save(d=>{d.tasks=(d.tasks||[]).filter(z=>z.id!==t.id)},"कार्य हटाया: "+t.title);taskPhotoIds(t).filter(id=>!kept.has(id)).forEach(id=>deleteDoc(doc(db,"bills",id)).catch(()=>{}))}),st));
   }
   return card;
 }
@@ -1587,6 +1642,151 @@ function myTasksSection(m){
   const ls=tasks().filter(t=>(t.who||[]).includes(m.id)&&t.status!=="pura");
   if(!ls.length)return null;
   return h("section",null,h("h2",null,"मेरी ज़िम्मेदारी के कार्य ("+ls.length+")"),ls.map(taskCard));
+}
+
+// ----- सदस्य का अलग पन्ना (pub) -----
+function strHash(str){let h1=5381;for(let i=0;i<str.length;i++)h1=((h1<<5)+h1+str.charCodeAt(i))|0;return (h1>>>0).toString(36)+"_"+str.length}
+function buildPub(m){
+  const d=S.data;const main=clone(mainOnly(d));
+  for(const k of ["payments","payDates","penPaid","penPaidOn","penWaived","dueWaived"])main[k]=d[k]&&d[k][m.id]?{[m.id]:clone(d[k][m.id])}:{};
+  main.members=(d.members||[]).map(x=>{if(x.id===m.id)return clone(x);const y=clone(x);delete y.phone;delete y.fullAccess;return y});
+  delete main.bankInfo;delete main.lastBackup;delete main.showRokad;
+  const tasks=clone((d.tasks||[]).filter(t=>(t.who||[]).includes(m.id)));
+  const loans=clone((d.loans||[]).filter(l=>l.memberId===m.id));
+  const meetings=(d.meetings||[]).map(x=>{const o={id:x.id,date:x.date,time:x.time||null,place:x.place||null};if(Array.isArray(x.present))o.present=x.present.includes(m.id)?[m.id]:[];return o});
+  return {main,tasks,loans,meetings};
+}
+let pubTimer=null;
+function schedulePubSync(){if(!S.admin||!S.loaded||!S.loginsLoaded)return;clearTimeout(pubTimer);pubTimer=setTimeout(()=>{S.saving=S.saving.then(syncPubs)},1500)}
+async function syncPubs(){
+  if(!S.admin||!S.data)return;
+  for(const [mid,l] of Object.entries(S.logins||{})){
+    const m=(D().members||[]).find(x=>x.id===mid);if(!m||!l||!l.uid)continue;
+    const full=!!m.fullAccess&&isCurrent(m);
+    try{
+      if(S.accFull[l.uid]===undefined){const a=await getDoc(doc(db,"access",l.uid));S.accFull[l.uid]=a.exists()?a.data().full===true:null}
+      if(S.accFull[l.uid]!==full){await setDoc(doc(db,"access",l.uid),{memberId:mid,phone:l.phone,full});S.accFull[l.uid]=full}
+      if(full)continue;
+      const pb=buildPub(m);const hv=strHash(JSON.stringify(pb));
+      if(S.pubHash[mid]===undefined){const ps=await getDoc(doc(db,"pub",mid));S.pubHash[mid]=ps.exists()?ps.data().h||"":""}
+      if(S.pubHash[mid]!==hv){await setDoc(doc(db,"pub",mid),Object.assign({h:hv,at:Date.now()},pb));S.pubHash[mid]=hv}
+    }catch(e){console.error("pub",mid,e)}
+  }
+}
+// ----- सदस्य का PIN बदलना -----
+function easyPin(p){return /^(\d)\1{5}$/.test(p)||"0123456789".includes(p)||"9876543210".includes(p)}
+function pinChangeSection(){
+  if(S.admin||!S.user)return null;
+  if(!S.pinOpen)return h("section",null,h("button",{class:"btn ghost small",type:"button",onclick:()=>{S.pinOpen=true;render(true)}},"🔑 अपना PIN बदलें"));
+  const o=h("input",{type:"password",inputmode:"numeric",maxlength:"6",autocomplete:"current-password",required:true});
+  const n1=h("input",{type:"password",inputmode:"numeric",maxlength:"6",autocomplete:"new-password",required:true});
+  const n2=h("input",{type:"password",inputmode:"numeric",maxlength:"6",autocomplete:"new-password",required:true});
+  const btn=h("button",{class:"btn",type:"submit"},"PIN बदलें");
+  return h("section",null,h("h2",null,"🔑 अपना PIN बदलें"),h("form",{class:"f",onsubmit:async e=>{e.preventDefault();
+      const a=o.value.trim(),b=n1.value.trim(),c=n2.value.trim();
+      if(!/^\d{6}$/.test(b)){toast("नया PIN 6 अंकों का होना चाहिए");return}
+      if(b!==c){toast("दोनों बार एक ही नया PIN लिखें");return}
+      if(a===b){toast("नया PIN पुराने से अलग रखें");return}
+      if(easyPin(b)){toast("बहुत आसान PIN है (जैसे 111111 या 123456), कोई और चुनें");return}
+      btn.disabled=true;btn.textContent="बदल रहे हैं…";
+      try{const u=auth.currentUser;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,a));await updatePassword(u,b)}
+      catch(err){console.error(err);btn.disabled=false;btn.textContent="PIN बदलें";const c2=err&&err.code||"";
+        toast(c2.includes("wrong-password")||c2.includes("invalid-credential")?"पुराना PIN गलत है":authErr(err));return}
+      lsSet("samiti_pinsend",b);await sendPinToAdmin();
+      S.pinOpen=false;toast("PIN बदल गया। अगली बार नए PIN से लॉगिन करें।");render(true)}},
+    h("label",null,"अभी वाला PIN",o),h("label",null,"नया PIN (6 अंक)",n1),h("label",null,"नया PIN दोबारा",n2),
+    h("p",{class:"small muted",style:"margin:0"},"नया PIN अध्यक्ष जी के ऐप में भी दर्ज हो जाएगा, ताकि भूलने पर वे मदद कर सकें।"),
+    h("div",{class:"actions",style:"justify-content:flex-start"},btn,h("button",{class:"btn ghost",type:"button",onclick:()=>{S.pinOpen=false;render(true)}},"रद्द करें"))));
+}
+async function sendPinToAdmin(){
+  const p=lsGet("samiti_pinsend");const m=meMember();if(!p||!m)return;
+  try{await addDoc(collection(db,"requests"),{memberId:m.id,memberName:m.name,months:["pin"],amount:1,method:"PIN",note:p,at:serverTimestamp()});lsSet("samiti_pinsend","")}catch(e){console.error(e)}
+}
+async function processPins(){
+  if(!S.admin||S.pinBusy||!S.loginsLoaded)return;
+  const q=(S.voteReqs||[]).filter(r=>String(r.months[0])==="pin"&&!S.voteDone.has(r.id));if(!q.length)return;
+  S.pinBusy=true;
+  try{for(const r of q){S.voteDone.add(r.id);const l=S.logins[r.memberId];const pin=String(r.note||"");
+    if(!l||!/^\d{6}$/.test(pin)){await deleteDoc(doc(db,"requests",r.id)).catch(()=>{});continue}
+    try{const a=secAuth();await signInWithEmailAndPassword(a,emailFor(l.phone),pin);await signOut(a);
+      await saveLogins(Object.assign({},S.logins,{[r.memberId]:Object.assign({},S.logins[r.memberId],{pin})}));
+      await setDoc(doc(db,"samiti",logId()),{entries:arrayUnion({t:Date.now(),by:"",msg:memberName(r.memberId)+" ने अपना PIN बदला"})},{merge:true});
+      await deleteDoc(doc(db,"requests",r.id)).catch(()=>{})}
+    catch(e){const c=e&&e.code||"";if(c.includes("wrong-password")||c.includes("invalid-credential")||c.includes("user-not-found"))await deleteDoc(doc(db,"requests",r.id)).catch(()=>{});else S.voteDone.delete(r.id)}}
+  }finally{S.pinBusy=false;render()}
+}
+// ----- नया क्या है -----
+function newsItems(){
+  const me=S.me;if(!me||S.admin)return [];const full=!limited();const out=[];
+  for(const n of D().notices||[])out.push(["n:"+n.id,"suchna"]);
+  for(const p of polls())out.push(["p:"+p.id,"matdan"]);
+  for(const t of tasks())if((t.who||[]).includes(me))(t.comments||[]).forEach(c=>{if(c.by!==me)out.push(["c:"+t.id+":"+(c.rid||c.date+":"+String(c.text||"").slice(0,20)),"tippani"])});
+  for(const mo of Object.keys(((D().payments||{})[me])||{}))out.push(["j:"+mo,"jama"]);
+  if(full){for(const e of D().expenses||[])out.push(["e:"+e.id,"kharcha"]);for(const x of D().meetings||[])out.push(["b:"+x.id,"baithak"])}
+  return out;
+}
+function seenKey(){return "samiti_seen_"+S.me}
+function getSeen(){try{const v=lsGet(seenKey());return v?new Set(JSON.parse(v)):null}catch(_){return null}}
+function markSeen(cats){const all=newsItems();let seen=getSeen()||new Set();for(const [k,c] of all)if(!cats||cats.includes(c))seen.add(k);lsSet(seenKey(),JSON.stringify([...seen]))}
+function newsCard(){
+  if(S.admin||!S.me||!S.data)return null;
+  const seen=getSeen();if(!seen){markSeen();return null}
+  const fresh=newsItems().filter(([k])=>!seen.has(k));if(!fresh.length)return null;
+  const cnt={};for(const [,c] of fresh)cnt[c]=(cnt[c]||0)+1;
+  const L={suchna:["📢","नई सूचना","suchna"],matdan:["🗳️","नया मतदान","matdan"],tippani:["💬","नई टिप्पणी आपके कार्य पर",limited()?"mera":"karya"],jama:["💰","महीने का जमा आपके हिसाब में दर्ज हुआ",limited()?"mera":null],kharcha:["🧾","नया खर्च","kharcha"],baithak:["🗓️","नई बैठक","baithak"]};
+  const rows=Object.keys(L).filter(c=>cnt[c]).map(c=>{const [ic,tx,v]=L[c];
+    return h("a",{href:v?"#"+v:"#",style:"display:flex;gap:8px;align-items:center;padding:6px 0;color:inherit;text-decoration:none;border-top:1px solid var(--line)",onclick:e=>{e.preventDefault();if(c!=="jama"&&c!=="tippani")markSeen([c]);if(v)goView(v);else{openMember(S.me)}render(true)}},
+      h("span",{style:"font-size:1.2rem"},ic),h("b",null,String(cnt[c])),h("span",{style:"flex:1"},tx),h("span",{class:"muted"},"›"))});
+  return h("div",{class:"card",style:"margin-bottom:16px;border-left:5px solid var(--haldi)"},
+    h("div",{style:"font-weight:700;margin-bottom:4px"},"🆕 पिछली बार के बाद नया"),rows,
+    h("div",{style:"margin-top:8px"},h("button",{class:"btn small ghost",type:"button",onclick:()=>{markSeen();render(true)}},"✓ सब देख लिया")));
+}
+// ----- पासबुक -----
+function postHolder(p){return (D().members||[]).find(x=>x.post===p&&isCurrent(x))}
+function printPassbook(list){
+  if(!S.admin||!list.length)return;
+  const d=D();const area=h("div",{id:"print-area"});
+  const tbl=(heads,rows,right=[])=>h("table",null,h("thead",null,h("tr",null,heads.map((x,i)=>h("th",{class:right.includes(i)?"r":null},x)))),
+    h("tbody",null,rows.map(r=>h("tr",{class:r.cls||null},r.map((c,i)=>h("td",{class:right.includes(i)?"r":null},String(c)))))));
+  const adh=postHolder("अध्यक्ष"),kos=postHolder("कोषाध्यक्ष");
+  list.forEach((m,ix)=>{
+    const s=memberSummary(m);const mp=memberPenalty(m);const at=attendanceOf(m);
+    const pg=h("div",{class:"pbook"+(ix<list.length-1?" pbreak":"")});
+    pg.append(h("div",{class:"ptop"},d.logo?h("img",{src:d.logo,alt:""}):null,h("div",null,h("h1",{text:d.name||"समिति"}),h("div",null,"सदस्य पासबुक · "+dateLabel(today())))));
+    const ph=memberPhoto(m.id);
+    pg.append(h("div",{class:"pmem"},ph?h("img",{src:ph,alt:""}):null,h("div",null,
+      h("div",{style:"font-size:17px;font-weight:700",text:m.name}),
+      h("div",null,(m.post?"पद: "+m.post+" · ":"")+(m.phone?"मोबाइल: "+m.phone+" · ":"")+"सदस्यता: "+periodText(m)))));
+    let pnT=0,pnP=0,pnW=0;
+    const rows=[];
+    for(const mo of monthsBetween(periods(m)[0].from,S.monthNow)){
+      const st=monthStatus(m,mo);if(st.label==="सदस्य नहीं"&&!st.paid)continue;
+      const pd=st.paid?payDate(m.id,mo):null;const pn=penaltyFor(m.id,mo);
+      if(pn.amt){pnT+=pn.amt;pnP+=pn.paid;if(pn.waived)pnW+=pn.amt-pn.paid}
+      const r=[monthLabel(mo),st.paid?rs(st.paid):"-",pd?(pd.est?"—":dateLabel(pd.date)):"-",
+        pn.amt?rs(pn.amt)+(pn.waived?" माफ़":pn.paid>=pn.amt?" जमा":pn.paid?" ("+rs(pn.paid)+" जमा)":" बाकी"):"-",st.label==="बाकी"?"बाकी "+rs(amountFor(mo)-st.paid):st.label];
+      if(st.label==="बाकी")r.cls="due";rows.push(r);
+    }
+    const box=(l,v,c)=>h("div",{class:"pbox"+(c?" "+c:"")},h("small",null,l),h("b",null,String(v)));
+    pg.append(h("div",{class:"pgrid"},
+      box("कुल जमा",rs(s.paid)),box("जमा महीने",s.paidMonths+" / "+s.months),box("मासिक राशि बाकी",rs(s.due),s.due?"bad":""),box("कुल बाकी (राशि + विलम्ब शुल्क)",rs(s.due+mp.baki),s.due+mp.baki?"bad":"good"),
+      box("विलम्ब शुल्क लगा",rs(pnT)),box("विलम्ब शुल्क जमा / माफ़",rs(pnP)+" / "+rs(pnW)),box("विलम्ब शुल्क बाकी",rs(mp.baki),mp.baki?"bad":""),box("बैठक में उपस्थिति",at.total?at.came+" / "+at.total:"-")));
+    const ln=loans().filter(l=>l.memberId===m.id&&!l.closed);
+    if(ln.length)pg.append(h("h2",null,"चालू ऋण"),tbl(["दिया","मूल","दर"],ln.map(l=>[dateLabel(l.date),rs(l.amount),l.rate+"% सालाना"]),[1]));
+    const H=["महीना","जमा","जमा तारीख़","विलम्ब शुल्क","स्थिति"];
+    if(rows.length>24){const half=Math.ceil(rows.length/2);pg.append(h("h2",null,"महीनेवार हिसाब"),h("div",{class:"pcols"},tbl(H,rows.slice(0,half),[1]),tbl(H,rows.slice(half),[1])))}
+    else pg.append(h("h2",null,"महीनेवार हिसाब"),tbl(H,rows,[1]));
+    pg.append(h("div",{class:"psign"},
+      h("div",null,h("div",{class:"sl"}),"सदस्य",h("br"),m.name),
+      h("div",null,h("div",{class:"sl"}),"कोषाध्यक्ष",h("br"),kos?kos.name:""),
+      h("div",null,h("div",{class:"sl"}),"अध्यक्ष",h("br"),adh?adh.name:"")));
+    area.append(pg);
+  });
+  const old=document.getElementById("print-area");if(old)old.remove();
+  document.body.append(area);
+  const done=()=>{area.remove();window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>window.print(),120);
 }
 
 // ----- रूप (skins) -----
@@ -1928,7 +2128,7 @@ function pollEditForm(p){
     h("label",{style:"display:flex;gap:8px;align-items:center;color:var(--ink)"},names,"किसने क्या चुना, यह सबको दिखे"),
     h("div",{class:"actions",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},"सेव करें"),h("button",{class:"btn ghost",type:"button",onclick:()=>{S.pollEdit=null;render(true)}},"रद्द करें")));
 }
-function isVoteReq(r){const k=String((r.months||[])[0]||"");return k.startsWith("vote:")||k.startsWith("tip:")}
+function isVoteReq(r){const k=String((r.months||[])[0]||"");return k.startsWith("vote:")||k.startsWith("tip:")||k==="pin"}
 function pollOpen(p){return !p.closed&&(!p.closes||p.closes>=today())}
 function myPendingVote(p){const r=(S.voteReqs||[]).filter(r=>r.memberId===S.me&&String((r.months||[])[0]).startsWith("vote:"+p.id+":")).pop();return r?+String(r.months[0]).split(":")[2]:null}
 async function castVote(p,i){
@@ -1938,12 +2138,13 @@ async function castVote(p,i){
   catch(e){console.error(e);toast("मत नहीं भेजा जा सका, इंटरनेट जाँचें")}
 }
 function processVotes(){
-  if(!S.admin||!S.data||S.votesBusy)return;const q=(S.voteReqs||[]).filter(r=>!S.voteDone.has(r.id));if(!q.length)return;
+  if(!S.admin||!S.data)return;processPins();if(S.votesBusy)return;const q=(S.voteReqs||[]).filter(r=>!S.voteDone.has(r.id)&&String(r.months[0])!=="pin");if(!q.length)return;
   S.votesBusy=true;q.forEach(r=>S.voteDone.add(r.id));
   const nv=q.filter(r=>String(r.months[0]).startsWith("vote:")).length,nt=q.length-nv;
   save(d=>{for(const r of q){const k=String(r.months[0]);
     if(k.startsWith("tip:")){const y=(d.tasks||[]).find(z=>z.id===k.slice(4));const tx=String(r.note||"").trim().slice(0,300);
-      if(y&&tx&&(y.who||[]).includes(r.memberId)){y.comments=y.comments||[];if(!y.comments.some(c=>c.rid===r.id))y.comments.push({rid:r.id,by:r.memberId,date:reqDate(r),text:tx})}continue}
+      const ph=(r.months||[]).filter(x=>String(x).startsWith("ph:")).map(x=>String(x).slice(3)).slice(0,3);const dn=(r.months||[]).includes("done");
+      if(y&&(tx||ph.length||dn)&&(y.who||[]).includes(r.memberId)){y.comments=y.comments||[];if(!y.comments.some(c=>c.rid===r.id))y.comments.push(Object.assign({rid:r.id,by:r.memberId,date:reqDate(r),text:tx},ph.length?{photos:ph}:{},dn?{done:true}:{}))}continue}
     const [,pid,ix]=k.split(":");const x=(d.polls||[]).find(z=>z.id===pid);if(x&&pollOpen(x)&&x.opts[+ix]!=null){x.votes=x.votes||{};x.votes[r.memberId]=+ix}}},
     [nv?nv+" मत गिने गए":"",nt?nt+" टिप्पणी कार्यों में जुड़ीं":""].filter(Boolean).join(", "))
     .then(()=>Promise.all(q.map(r=>deleteDoc(doc(db,"requests",r.id)).catch(()=>{})))).finally(()=>{S.votesBusy=false});
@@ -2064,7 +2265,7 @@ function viewMemberDetail(m){
   const out=limited()?[]:[h("button",{class:"btn ghost small",type:"button",style:"margin-bottom:14px",onclick:()=>{S.detail=null;render(true);window.scrollTo(0,0)}},"‹ सभी सदस्य")];
   const cur=isCurrent(m);
   out.push(h("section",null,
-    h("div",{style:"display:flex;align-items:center;gap:10px;margin-bottom:4px"},h("h2",{style:"margin:0",text:m.name}),callBtn(m)),
+    h("div",{style:"display:flex;align-items:center;gap:10px;margin-bottom:4px"},avatarEl(m,"avbig"),h("h2",{style:"margin:0",text:m.name}),callBtn(m)),
     m.post?h("div",{style:"margin-bottom:4px"},postPill(m)):null,
     h("div",{class:"stat-line",style:"margin:6px 0 12px"},
       h("span",{class:"pill "+(cur?"ok":"neutral")},cur?"सक्रिय सदस्य":"समिति छोड़ चुके"),
@@ -2127,10 +2328,11 @@ function viewMemberDetail(m){
   }
   out.push(h("section",null,h("h2",null,"महीनेवार हिसाब"),
     h("div",{class:"ledger mlist"},rows.length?rows:h("div",{class:"empty"},"अभी कोई महीना नहीं"))));
-  if(S.admin)out.push(h("section",null,h("button",{class:"btn",type:"button",onclick:()=>printReport(m)},"📄 "+m.name+" की रिपोर्ट (PDF)")));
+  if(S.admin)out.push(h("section",null,h("button",{class:"btn",type:"button",onclick:()=>printPassbook([m])},"📄 "+m.name+" की पासबुक (PDF / प्रिंट)")));
+  if(!S.admin&&S.me===m.id){const pc=pinChangeSection();if(pc)out.push(pc)}
   return out;
 }
-function viewMera(){const m=meMember();if(m){const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
+function viewMera(){const m=meMember();if(m){const nc=newsCard();const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [nc,ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
 function viewSadasya(){
   const all=D().members||[];
   if(S.detail){const dm=all.find(x=>x.id===S.detail);if(dm)return viewMemberDetail(dm);S.detail=null}
@@ -2154,6 +2356,9 @@ function viewSadasya(){
       h("div",{class:"actions",style:"justify-content:flex-start"},
         confirmBtn("सबको पूरा एक्सेस दें","ghost",()=>save(d=>{(d.members||[]).forEach(x=>{if(isCurrent(x))x.fullAccess=true})},"सबको पूरा एक्सेस मिला")),
         confirmBtn("सबका पूरा एक्सेस हटाएँ","danger",()=>save(d=>{(d.members||[]).forEach(x=>{x.fullAccess=false})},"अब सबको सिर्फ़ अपना हिसाब दिखेगा"))))));
+    out.push(h("section",null,h("h2",null,"📚 पासबुक"),h("div",{class:"card"},
+      h("p",{style:"margin-top:0"},"हर सदस्य की एक पन्ने की पासबुक: महीनेवार जमा, जमा तारीख़, विलम्ब शुल्क, कुल बाकी और हस्ताक्षर की जगह। अकेले सदस्य की पासबुक उनके नाम पर दबाकर निकालें।"),
+      h("button",{class:"btn",type:"button",onclick:()=>printPassbook(active)},"📚 सभी "+active.length+" सदस्यों की पासबुक (PDF / प्रिंट)"))));
     const withLogin=active.filter(m=>S.logins[m.id]).length;
     out.push(h("p",{class:"card small"},"लॉगिन: "+withLogin+" / "+active.length+" सदस्यों का बना है। हर सदस्य का मोबाइल नंबर डालकर \"लॉगिन बनाएँ\" दबाएँ, फिर \"PIN शेयर करें\" से उन्हें PIN भेजें।"));
   }
@@ -2254,8 +2459,14 @@ function memberRow(m){
     else if(cur)loginLine=h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},
       normPhone(m.phone).length===10?h("button",{class:"btn small",type:"button",onclick:()=>createLogin(m)},"लॉगिन बनाएँ"):h("span",{class:"meta"},"लॉगिन के लिए पहले \"बदलें\" से मोबाइल डालें"));
   }
+  if(S.admin){
+    const fi=h("input",{type:"file",accept:"image/*",hidden:true,onchange:async ev=>{const f=ev.target.files[0];if(!f)return;
+      try{const data=await avatarData(f);save(d=>{d.photos=Object.assign({},d.photos||{});d.photos[m.id]=data},m.name+" की फ़ोटो लगी")}catch(_){toast("फ़ोटो नहीं लग सकी")}}});
+    acts.push(fi,h("button",{class:"btn small ghost",type:"button",onclick:()=>fi.click()},memberPhoto(m.id)?"📷 फ़ोटो बदलें":"📷 फ़ोटो लगाएँ"));
+    if(memberPhoto(m.id))acts.push(confirmBtn("फ़ोटो हटाएँ","ghost",()=>save(d=>{d.photos=Object.assign({},d.photos||{});delete d.photos[m.id]},m.name+" की फ़ोटो हटाई")));
+  }
   return h("div",{class:"item"+(cur?"":" left")},
-    h("span",{class:"av","aria-hidden":"true"},(m.name||"?").trim().charAt(0)),
+    avatarEl(m),
     h("div",{class:"main"},h("div",{class:"title"},nameBtn(m),callBtn(m),postPill(m),S.admin&&m.fullAccess&&isCurrent(m)?h("span",{class:"pill ok",style:"margin-left:6px;font-size:.78rem"},"पूरा एक्सेस"):null),h("div",{class:"meta",text:meta+(S.admin&&m.phone?" · "+m.phone:"")}),
       S.admin?h("div",{class:"actions",style:"justify-content:flex-start;margin-top:6px"},acts):null,loginLine),
     s.due>0?h("span",{class:"pill due"},rs(s.due)+" बाकी"):h("span",{class:"pill ok"},"साफ़"));
@@ -2488,7 +2699,7 @@ function viewSuchna(){
 }
 
 function viewSetup(){
-  if(!S.admin)return [h("div",{class:"empty"},"अध्यक्ष ने अभी समिति का हिसाब शुरू नहीं किया है।")];
+  if(!S.admin)return [h("div",{class:"empty"},S.pubMissing?"आपका हिसाब अभी तैयार हो रहा है। अध्यक्ष जी का ऐप एक बार खुलते ही यहाँ दिखने लगेगा।":"अध्यक्ष ने अभी समिति का हिसाब शुरू नहीं किया है।")];
   const file=h("input",{type:"file",accept:"application/json,.json"});
   const name=h("input",{placeholder:"समिति का नाम",required:true});
   const amt=h("input",{type:"number",min:"1",value:"100",inputmode:"numeric"});
@@ -2562,6 +2773,7 @@ function render(force){
   readHash();tabsEl.style.display="";bn.style.visibility="";renderTabs();renderBnav();
   const fn={varsh:viewVarsh,chanda:viewChanda,matdan:viewMatdan,dastavez:viewDastavez,karya:viewKarya,bank:viewBank,rokad:viewRokad,aay:viewAay,rin:viewRin,mera:viewMera,saransh:viewSaransh,jama:viewJama,anurodh:viewAnurodh,sadasya:viewSadasya,kharcha:viewKharcha,baithak:viewBaithak,suchna:viewSuchna}[S.view];
   app.replaceChildren(...dueAlerts(),...fn());
+  if(!S.admin&&S.me&&getSeen()){const mv={suchna:"suchna",matdan:"matdan",kharcha:"kharcha",baithak:"baithak",karya:"tippani"}[S.view];if(mv)markSeen([mv])}
 }
 
 // ---------- boot ----------
@@ -2571,13 +2783,21 @@ applySkin();
 function stopSubs(){subs.forEach(u=>{try{u()}catch(_){}});subs=[]}
 function startData(){
   S.raw={};S.log=[];
-  for(const p of PARTS)subs.push(onSnapshot(partRef(p),snap=>{if(snap.exists())S.raw[p]=snap.data().v;else delete S.raw[p];rebuild();render()},e=>console.error(e)));
+  if(!S.admin&&!S.full){
+    for(const p of ["logo","photos","polls","notices"])subs.push(onSnapshot(partRef(p),snap=>{if(snap.exists())S.raw[p]=snap.data().v;else delete S.raw[p];rebuild();render()},e=>console.error(e)));
+    subs.push(onSnapshot(doc(db,"pub",S.me),snap=>{S.loaded=true;S.exists=snap.exists();S.pubMissing=!snap.exists();
+      if(snap.exists()){const v=snap.data();S.raw.main=v.main;S.raw.tasks=v.tasks||[];S.raw.loans=v.loans||[];S.raw.meetings=v.meetings||[]}else S.raw.main=null;
+      rebuild();render()},err=>{console.error(err);S.loaded=true;S.error="हिसाब लोड नहीं हुआ। इंटरनेट जाँचें और पेज दोबारा खोलें।";render(true)}));
+    subs.push(onSnapshot(query(collection(db,"requests"),where("memberId","==",S.me)),qs=>{const all=qs.docs.map(d=>Object.assign({id:d.id},d.data()));S.voteReqs=all.filter(isVoteReq);S.requests=all.filter(r=>!isVoteReq(r));render()},e=>console.error(e)));
+    return;
+  }
+  for(const p of PARTS)subs.push(onSnapshot(partRef(p),snap=>{if(snap.exists())S.raw[p]=snap.data().v;else delete S.raw[p];rebuild();render();schedulePubSync()},e=>console.error(e)));
   subs.push(onSnapshot(doc(db,"samiti",logId()),snap=>{S.log=snap.exists()?(snap.data().entries||[]):[];render()},e=>console.error(e)));
-  subs.push(onSnapshot(mainRef(),snap=>{S.loaded=true;S.exists=snap.exists();S.raw.main=snap.exists()?snap.data():null;rebuild();render();if(S.admin)S.saving=S.saving.then(migrateIfNeeded)},
+  subs.push(onSnapshot(mainRef(),snap=>{S.loaded=true;S.exists=snap.exists();S.raw.main=snap.exists()?snap.data():null;rebuild();render();if(S.admin){S.saving=S.saving.then(migrateIfNeeded);schedulePubSync()}},
     err=>{console.error(err);S.loaded=true;S.error="डेटा लोड नहीं हुआ। इंटरनेट जाँचें और पेज दोबारा खोलें।";render(true)}));
   if(S.admin){
     subs.push(onSnapshot(query(collection(db,"requests"),orderBy("at","asc")),qs=>{const all=qs.docs.map(d=>Object.assign({id:d.id},d.data()));S.voteReqs=all.filter(isVoteReq);S.requests=all.filter(r=>!isVoteReq(r));render();processVotes()},e=>console.error(e)));
-    subs.push(onSnapshot(doc(db,"private","logins"),s=>{S.logins=s.exists()?s.data():{};render()},e=>console.error(e)));
+    subs.push(onSnapshot(doc(db,"private","logins"),s=>{S.logins=s.exists()?s.data():{};S.loginsLoaded=true;render();processPins();schedulePubSync()},e=>console.error(e)));
   }else{
     subs.push(onSnapshot(query(collection(db,"requests"),where("memberId","==",S.me)),qs=>{const all=qs.docs.map(d=>Object.assign({id:d.id},d.data()));S.voteReqs=all.filter(isVoteReq);S.requests=all.filter(r=>!isVoteReq(r));render()},e=>console.error(e)));
   }
@@ -2589,16 +2809,18 @@ if(!C||!C.firebase||!C.firebase.apiKey||C.firebase.apiKey.includes("यहाँ
   const adminEmail=String(C.adminEmail||"").trim().toLowerCase();
   document.getElementById("loginBtn").addEventListener("click",()=>signOut(auth));
   getRedirectResult(auth).catch(()=>{});
+  let accUnsub=null;
   onAuthStateChanged(auth,async u=>{
-    stopSubs();
-    Object.assign(S,{user:u,admin:false,me:null,noAccess:false,loaded:false,exists:false,data:null,requests:[],logins:{},error:""});
+    stopSubs();if(accUnsub){accUnsub();accUnsub=null}
+    Object.assign(S,{user:u,admin:false,me:null,full:false,pubMissing:false,noAccess:false,loaded:false,exists:false,data:null,requests:[],logins:{},loginsLoaded:false,accFull:{},pubHash:{},error:""});
     if(u){
       S.admin=!!(u.email&&u.email.toLowerCase()===adminEmail);
       if(!S.admin){
-        try{const a=await getDoc(doc(db,"access",u.uid));if(a.exists())S.me=a.data().memberId;else S.noAccess=true}
+        try{const a=await getDoc(doc(db,"access",u.uid));if(a.exists()){S.me=a.data().memberId;S.full=a.data().full===true}else S.noAccess=true}
         catch(e){console.error(e);S.noAccess=true}
       }
       if(S.admin||S.me)startData();
+      if(!S.admin&&S.me){sendPinToAdmin();accUnsub=onSnapshot(doc(db,"access",u.uid),a=>{if(!a.exists())return;const f=a.data().full===true;if(f!==S.full){S.full=f;stopSubs();startData();render(true)}},()=>{})}
     }
     S.authReady=true;render(true);
   });
