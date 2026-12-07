@@ -277,7 +277,7 @@ import { getAuth, initializeAuth, inMemoryPersistence, GoogleAuthProvider, signI
 const MONTHS=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 const LOGIN_DOMAIN="samiti-login.app";
 const S={data:null,exists:false,admin:false,user:null,me:null,authReady:false,noAccess:false,loaded:false,error:"",month:curMonth(),monthNow:curMonth(),view:"saransh",
-  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
+  requests:[],logins:{},editing:null,leaving:null,rejoining:null,decisionEdit:null,meetEdit:null,loanEdit:null,loanClose:null,rateEdit:null,byajPay:null,aayEdit:null,raw:{},log:[],rokadYear:null,dateEdit:null,attEdit:null,bankEdit:null,taskEdit:null,taskNew:null,taskNote:null,mq:"",mf:"all",voteReqs:[],voteDone:new Set(),votesBusy:false,varshYear:null,fundOpen:null,docCat:"all",pollEdit:null,logAll:false,logOpen:false,migrating:false,showClosedLoans:false,expEdit:null,detail:null,showGone:false,busy:{},billCache:{},deferred:false,saving:Promise.resolve(),
   req:{months:[],amount:"",method:"नकद",note:"",sent:false}};
 let db,auth,secAuthInst=null,C=window.SAMITI_CONFIG,subs=[];
 
@@ -1865,6 +1865,33 @@ function viewFund(f){
 
 // ===== 9. मतदान =====
 function polls(){return D().polls||[]}
+function pollEditForm(p){
+  const v=p.votes||{};const cnt=i=>Object.values(v).filter(x=>x===i).length;
+  const q=h("input",{required:true,value:p.q,maxlength:"150"});
+  const rows=[];const box=h("div",{style:"display:grid;gap:6px"});
+  const addRow=(val,i)=>{const inp=h("input",{value:val||"",maxlength:"80",placeholder:"विकल्प"});const r={i,inp,removed:false};
+    const c=i!=null?cnt(i):0;
+    const rm=h("button",{class:"btn small danger",type:"button",style:"padding:4px 10px",title:c?"इस पर मत पड़ चुके हैं, हटा नहीं सकते":"हटाएँ",disabled:c?true:null,onclick:()=>{r.removed=true;row.remove()}},"✕");
+    const row=h("div",{style:"display:flex;gap:6px;align-items:center"},inp,c?h("span",{class:"small muted",style:"white-space:nowrap"},c+" मत"):null,rm);
+    rows.push(r);box.append(row)};
+  p.opts.forEach((o,i)=>{if(o!=null)addRow(o,i)});
+  const cl=h("input",{type:"date",value:p.closes||""});const names=h("input",{type:"checkbox",checked:p.showNames!==false});
+  return h("form",{class:"f",style:"margin-bottom:12px",onsubmit:e=>{e.preventDefault();const qq=q.value.trim();if(!qq)return;
+    const live=rows.filter(r=>!r.removed&&r.inp.value.trim());if(live.length<2){toast("कम से कम 2 विकल्प चाहिए");return}
+    S.pollEdit=null;
+    save(d=>{const x=(d.polls||[]).find(z=>z.id===p.id);if(!x)return;x.q=qq;x.closes=cl.value||null;x.showNames=names.checked;
+      const opts=x.opts.slice();
+      for(const r of rows){if(r.i==null)continue;if(r.removed||!r.inp.value.trim()){if(!Object.values(x.votes||{}).includes(r.i))opts[r.i]=null}else opts[r.i]=r.inp.value.trim()}
+      for(const r of rows)if(r.i==null&&!r.removed&&r.inp.value.trim()&&opts.filter(o=>o!=null).length<8)opts.push(r.inp.value.trim());
+      x.opts=opts},"मतदान बदला: "+qq)}},
+    h("div",{style:"font-weight:700"},"मतदान बदलें"),
+    h("label",null,"सवाल",q),
+    h("div",null,h("div",{class:"small muted",style:"margin-bottom:6px"},"विकल्प (जिन पर मत पड़ चुके हैं, उनके शब्द बदल सकते हैं पर हटा नहीं सकते)"),box,
+      h("button",{class:"btn small ghost",type:"button",style:"margin-top:6px",onclick:()=>addRow("",null)},"+ विकल्प जोड़ें")),
+    h("label",null,"मतदान कब तक (ख़ाली = जब तक आप बंद न करें)",cl),
+    h("label",{style:"display:flex;gap:8px;align-items:center;color:var(--ink)"},names,"किसने क्या चुना, यह सबको दिखे"),
+    h("div",{class:"actions",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},"सेव करें"),h("button",{class:"btn ghost",type:"button",onclick:()=>{S.pollEdit=null;render(true)}},"रद्द करें")));
+}
 function isVoteReq(r){return String((r.months||[])[0]||"").startsWith("vote:")}
 function pollOpen(p){return !p.closed&&(!p.closes||p.closes>=today())}
 function myPendingVote(p){const r=(S.voteReqs||[]).filter(r=>r.memberId===S.me&&String((r.months||[])[0]).startsWith("vote:"+p.id+":")).pop();return r?+String(r.months[0]).split(":")[2]:null}
@@ -1881,7 +1908,7 @@ function processVotes(){
     .then(()=>Promise.all(q.map(r=>deleteDoc(doc(db,"requests",r.id)).catch(()=>{})))).finally(()=>{S.votesBusy=false});
 }
 function pollShareText(p){const v=p.votes||{};const n=Object.keys(v).length;
-  return "🗳️ *"+(D().name||"समिति")+"*\n*मतदान: "+p.q+"*\n\n"+p.opts.map((o,i)=>{const c=Object.values(v).filter(x=>x===i).length;return "• "+o+": "+c+" मत"+(n?" ("+Math.round(c/n*100)+"%)":"")}).join("\n")+"\n\nकुल मत: "+n+(pollOpen(p)?(p.closes?"\nमतदान "+dateLabel(p.closes)+" तक खुला है":"\nमतदान अभी खुला है")+"\nऐप में जाकर अपना मत दें: "+appUrl():"\nमतदान बंद हो गया।")}
+  return "🗳️ *"+(D().name||"समिति")+"*\n*मतदान: "+p.q+"*\n\n"+p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;return "• "+o+": "+c+" मत"+(n?" ("+Math.round(c/n*100)+"%)":"")}).filter(Boolean).join("\n")+"\n\nकुल मत: "+n+(pollOpen(p)?(p.closes?"\nमतदान "+dateLabel(p.closes)+" तक खुला है":"\nमतदान अभी खुला है")+"\nऐप में जाकर अपना मत दें: "+appUrl():"\nमतदान बंद हो गया।")}
 function viewMatdan(){
   const out=[];const list=polls().slice().sort((a,b)=>(b.created||"").localeCompare(a.created||""));
   if(S.admin){
@@ -1901,10 +1928,11 @@ function viewMatdan(){
     const v=p.votes||{};const total=Object.keys(v).length;const open=pollOpen(p);
     const myId=S.admin?(S.me||"_admin"):S.me;const mine=v[myId]!=null?v[myId]:null;const pend=S.admin?null:myPendingVote(p);
     const elig=(D().members||[]).filter(isCurrent).length;
+    if(S.admin&&S.pollEdit===p.id){out.push(pollEditForm(p));continue}
     const card=h("div",{class:"card",style:"margin-bottom:12px;border-left:5px solid var(--"+(open?"haldi":"line")+")"},
       h("div",{style:"display:flex;justify-content:space-between;gap:8px;align-items:flex-start"},h("b",{style:"font-size:1.05rem",text:p.q}),h("span",{class:"pill "+(open?"ok":"neutral")},open?"खुला":"बंद")),
       h("div",{class:"meta"},"शुरू "+dateLabel(p.created)+(p.closes?" · "+dateLabel(p.closes)+" तक":"")+" · "+total+" / "+elig+" ने मत दिया"),
-      h("div",{style:"margin-top:10px;display:grid;gap:8px"},p.opts.map((o,i)=>{const c=Object.values(v).filter(x=>x===i).length;const pct=total?Math.round(c/total*100):0;
+      h("div",{style:"margin-top:10px;display:grid;gap:8px"},p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;const pct=total?Math.round(c/total*100):0;
         const sel=mine===i||pend===i;const voters=p.showNames||S.admin?Object.keys(v).filter(k=>v[k]===i).map(k=>k==="_admin"?"अध्यक्ष":memberName(k)):[];
         return h("div",null,
           h("button",{type:"button",disabled:!open?true:null,onclick:()=>castVote(p,i),style:"width:100%;text-align:left;position:relative;overflow:hidden;border:2px solid "+(sel?"var(--ok)":"var(--line)")+";border-radius:12px;background:var(--paper);padding:9px 12px;cursor:"+(open?"pointer":"default")+";color:var(--ink);font:inherit"},
@@ -1913,6 +1941,7 @@ function viewMatdan(){
           voters.length?h("div",{class:"small muted",style:"margin:2px 4px 0"},voters.join(", ")):null)})),
       pend!=null&&mine!==pend?h("div",{class:"small",style:"margin-top:6px"},"⏳ आपका मत \""+p.opts[pend]+"\" भेजा गया है, अध्यक्ष के ऐप खोलने पर गिना जाएगा।"):open&&mine==null?h("div",{class:"small muted",style:"margin-top:6px"},"किसी विकल्प पर दबाकर अपना मत दें। बाद में बदल भी सकते हैं।"):null,
       h("div",{class:"actions",style:"justify-content:flex-start;margin-top:10px"},waBtn(pollShareText(p),"📤 नतीजा शेयर करें"),
+        S.admin?h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.pollEdit=p.id;render(true)}},"✏️ बदलें"):null,
         S.admin?(open?confirmBtn("मतदान बंद करें","ghost",()=>save(d=>{const x=d.polls.find(z=>z.id===p.id);if(x)x.closed=true},"मतदान बंद: "+p.q)):confirmBtn("फिर से खोलें","ghost",()=>save(d=>{const x=d.polls.find(z=>z.id===p.id);if(x){x.closed=false;if(x.closes&&x.closes<today())x.closes=null}},"मतदान फिर खोला: "+p.q))):null,
         S.admin?confirmBtn("हटाएँ","danger",()=>save(d=>{d.polls=(d.polls||[]).filter(z=>z.id!==p.id)},"मतदान हटाया: "+p.q)):null));
     out.push(card);
