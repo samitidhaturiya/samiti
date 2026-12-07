@@ -1867,9 +1867,9 @@ function viewFund(f){
 function polls(){return D().polls||[]}
 function pollEditForm(p){
   const v=p.votes||{};const cnt=i=>Object.values(v).filter(x=>x===i).length;
-  const q=h("input",{required:true,value:p.q,maxlength:"150"});
+  const q=h("textarea",{required:true,value:p.q,maxlength:"300",style:"min-height:70px"});
   const rows=[];const box=h("div",{style:"display:grid;gap:6px"});
-  const addRow=(val,i)=>{const inp=h("input",{value:val||"",maxlength:"80",placeholder:"विकल्प"});const r={i,inp,removed:false};
+  const addRow=(val,i)=>{const inp=h("input",{value:val||"",maxlength:"120",placeholder:"विकल्प"});const r={i,inp,removed:false};
     const c=i!=null?cnt(i):0;
     const rm=h("button",{class:"btn small danger",type:"button",style:"padding:4px 10px",title:c?"इस पर मत पड़ चुके हैं, हटा नहीं सकते":"हटाएँ",disabled:c?true:null,onclick:()=>{r.removed=true;row.remove()}},"✕");
     const row=h("div",{style:"display:flex;gap:6px;align-items:center"},inp,c?h("span",{class:"small muted",style:"white-space:nowrap"},c+" मत"):null,rm);
@@ -1912,14 +1912,14 @@ function pollShareText(p){const v=p.votes||{};const n=Object.keys(v).length;
 function viewMatdan(){
   const out=[];const list=polls().slice().sort((a,b)=>(b.created||"").localeCompare(a.created||""));
   if(S.admin){
-    const q=h("input",{required:true,placeholder:"जैसे: पहले नाली का काम हो या बैंच का?",maxlength:"150"});
+    const q=h("textarea",{required:true,placeholder:"जैसे: पहले नाली का काम हो या बैंच का?",maxlength:"300",style:"min-height:70px"});
     const opts=h("textarea",{placeholder:"हर लाइन में एक विकल्प\nनाली का काम\nबैंच का काम",style:"min-height:90px"});
     const cl=h("input",{type:"date",min:today()});const names=h("input",{type:"checkbox",checked:true});
     out.push(h("section",null,h("details",null,h("summary",{class:"btn",style:"display:inline-block;list-style:none;cursor:pointer"},"+ नया मतदान"),
-      h("form",{class:"f",style:"margin-top:10px",onsubmit:e=>{e.preventDefault();const qq=q.value.trim();const o=opts.value.split("\n").map(x=>x.trim()).filter(Boolean);
+      h("form",{class:"f",style:"margin-top:10px",onsubmit:e=>{e.preventDefault();const qq=q.value.trim();const o=opts.value.split("\n").map(x=>x.trim().slice(0,120)).filter(Boolean);
         if(!qq||o.length<2){toast("सवाल और कम से कम 2 विकल्प लिखें");return}
         save(d=>{d.polls=d.polls||[];d.polls.push({id:uid(),q:qq,opts:o.slice(0,8),created:today(),closes:cl.value||null,closed:false,showNames:names.checked,votes:{}})},"नया मतदान: "+qq)}},
-        h("label",null,"सवाल",q),h("label",null,"विकल्प (हर लाइन में एक, 2 से 8)",opts),h("label",null,"मतदान कब तक (ख़ाली = जब तक आप बंद न करें)",cl),
+        h("label",null,"सवाल (300 अक्षर तक)",q),h("label",null,"विकल्प (हर लाइन में एक, 2 से 8, हर एक 120 अक्षर तक)",opts),h("label",null,"मतदान कब तक (ख़ाली = जब तक आप बंद न करें)",cl),
         h("label",{style:"display:flex;gap:8px;align-items:center;color:var(--ink)"},names,"किसने क्या चुना, यह सबको दिखे"),
         h("div",null,h("button",{class:"btn",type:"submit"},"मतदान शुरू करें"))))));
   }
