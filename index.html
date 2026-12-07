@@ -480,8 +480,9 @@ async function showBill(id,onDelete){
 
 // ---------- routing ----------
 function meMember(){return (D().members||[]).find(m=>m.id===S.me)}
+function selfMember(){if(S.admin)return (D().members||[]).find(m=>m.post==="अध्यक्ष"&&isCurrent(m))||null;return meMember()}
 function limited(){if(S.admin)return false;return !S.full}
-const VIEWS=()=>limited()?[["mera","मेरा हिसाब"],["anurodh","पैसे जमा बताएँ"],["suchna","सूचना"],["matdan","मतदान"]]:[["saransh","सारांश"],["jama","मासिक जमा"],["anurodh",S.admin?"अनुरोध":"पैसे जमा बताएँ"],["sadasya","सदस्य"],["kharcha","खर्च"],["aay","आय"],...(canRokad()?[["rokad","रोकड़ बही"]]:[]),["bank","बैंक"],["rin","ऋण"],["baithak","बैठक"],["karya","कार्य"],["suchna","सूचना"],["chanda","चंदा"],["matdan","मतदान"],["dastavez","दस्तावेज़"],["varsh","साल का हिसाब"]];
+const VIEWS=()=>limited()?[["mera","मेरा हिसाब"],["anurodh","पैसे जमा बताएँ"],["suchna","सूचना"],["matdan","मतदान"]]:[["saransh","सारांश"],...(S.data&&selfMember()?[["mera","मेरा हिसाब"]]:[]),["jama","मासिक जमा"],["anurodh",S.admin?"अनुरोध":"पैसे जमा बताएँ"],["sadasya","सदस्य"],["kharcha","खर्च"],["aay","आय"],...(canRokad()?[["rokad","रोकड़ बही"]]:[]),["bank","बैंक"],["rin","ऋण"],["baithak","बैठक"],["karya","कार्य"],["suchna","सूचना"],["chanda","चंदा"],["matdan","मतदान"],["dastavez","दस्तावेज़"],["varsh","साल का हिसाब"]];
 function readHash(){const v=(location.hash||"").slice(1);S.view=VIEWS().some(x=>x[0]===v)?v:VIEWS()[0][0]}
 window.addEventListener("hashchange",()=>{const prev=S.view;readHash();if(S.view!=="sadasya")S.detail=null;else if(prev==="sadasya"&&!S._keep)S.detail=null;render(true);window.scrollTo(0,0)});
 function renderTabs(){
@@ -1858,6 +1859,7 @@ function tileGrid(){
     jama:act.filter(m=>paidFor(m.id,S.monthNow)>0).length+" / "+act.length,
     anurodh:S.admin?(S.requests.length?S.requests.length+" नए":"कोई नया नहीं"):"",
     sadasya:act.length+" सदस्य",
+    mera:(()=>{const m=selfMember();if(!m)return "";const d=memberSummary(m).due+memberPenalty(m).baki;return d?rs(d)+" बाकी":"साफ़ ✓"})(),
     kharcha:rs(totals().kharch),aay:rs(totals().aay),
     rokad:"हिसाब बही",bank:rs(bankBal()),
     rin:loans().filter(l=>!l.closed).length+" चालू",
@@ -2262,7 +2264,7 @@ function nameBtn(m,extra){return h("button",{class:"namebtn",type:"button",oncli
 function viewMemberDetail(m){
   const s=memberSummary(m);const ps=periods(m);const amt=amount();
   const first=ps[0].from;const all=monthsBetween(first,S.monthNow).reverse();
-  const out=limited()?[]:[h("button",{class:"btn ghost small",type:"button",style:"margin-bottom:14px",onclick:()=>{S.detail=null;render(true);window.scrollTo(0,0)}},"‹ सभी सदस्य")];
+  const out=limited()||S.view==="mera"?[]:[h("button",{class:"btn ghost small",type:"button",style:"margin-bottom:14px",onclick:()=>{S.detail=null;render(true);window.scrollTo(0,0)}},"‹ सभी सदस्य")];
   const cur=isCurrent(m);
   out.push(h("section",null,
     h("div",{style:"display:flex;align-items:center;gap:10px;margin-bottom:4px"},avatarEl(m,"avbig"),h("h2",{style:"margin:0",text:m.name}),callBtn(m)),
@@ -2279,6 +2281,7 @@ function viewMemberDetail(m){
       h("div",{class:"row total"},h("span",null,"बाकी"),h("span",{class:"amt"+(s.due?" minus":"")},rs(s.due))),
       (()=>{const mp=memberPenalty(m);return mp.baki||mp.paid?h("div",{class:"row"},h("span",null,"विलम्ब शुल्क बाकी"),h("span",{class:"amt"+(mp.baki?" minus":"")},rs(mp.baki))):null})(),
       (()=>{const at=attendanceOf(m);return at.total?h("div",{class:"row"},h("span",null,"बैठक में उपस्थिति"),h("span",{class:"amt"},at.came+" / "+at.total)):null})())));
+  if(!S.admin&&S.me===m.id){const pc=pinChangeSection();if(pc)out.push(pc)}
   const reqs=S.admin?S.requests.filter(r=>r.memberId===m.id):(S.me===m.id?S.requests:[]);
   if(reqs.length)out.push(h("section",null,h("h2",null,"मंज़ूरी का इंतज़ार"),
     reqs.map(r=>h("div",{class:"card req"},h("div",{style:"font-weight:700"},rs(r.amount)+" · "+r.method),h("div",{class:"meta"},(r.months||[]).map(reqItemLabel).join(", "))))));
@@ -2329,10 +2332,9 @@ function viewMemberDetail(m){
   out.push(h("section",null,h("h2",null,"महीनेवार हिसाब"),
     h("div",{class:"ledger mlist"},rows.length?rows:h("div",{class:"empty"},"अभी कोई महीना नहीं"))));
   if(S.admin)out.push(h("section",null,h("button",{class:"btn",type:"button",onclick:()=>printPassbook([m])},"📄 "+m.name+" की पासबुक (PDF / प्रिंट)")));
-  if(!S.admin&&S.me===m.id){const pc=pinChangeSection();if(pc)out.push(pc)}
   return out;
 }
-function viewMera(){const m=meMember();if(m){const nc=newsCard();const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [nc,ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
+function viewMera(){const m=selfMember();if(m){const nc=newsCard();const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=S.admin?[]:polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [nc,ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
 function viewSadasya(){
   const all=D().members||[];
   if(S.detail){const dm=all.find(x=>x.id===S.detail);if(dm)return viewMemberDetail(dm);S.detail=null}
