@@ -2151,6 +2151,9 @@ function processVotes(){
     [nv?nv+" मत गिने गए":"",nt?nt+" टिप्पणी कार्यों में जुड़ीं":""].filter(Boolean).join(", "))
     .then(()=>Promise.all(q.map(r=>deleteDoc(doc(db,"requests",r.id)).catch(()=>{})))).finally(()=>{S.votesBusy=false});
 }
+function pollInviteText(p){let i=0;
+  return "🗳️ *नया मतदान – "+(D().name||"समिति")+"*\n\n*प्रश्न:* "+p.q+"\n"+p.opts.map(o=>o==null?null:(++i)+". "+o).filter(Boolean).join("\n")+
+    (p.closes?"\n\n*अंतिम तारीख़:* "+dateLabel(p.closes):"")+"\n\nअपना मत ऐप में लॉगिन करके दें:\n"+appUrl()}
 function pollShareText(p){const v=p.votes||{};const n=Object.keys(v).length;
   return "🗳️ *"+(D().name||"समिति")+"*\n*मतदान: "+p.q+"*\n\n"+p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;return "• "+o+": "+c+" मत"+(n?" ("+Math.round(c/n*100)+"%)":"")}).filter(Boolean).join("\n")+"\n\nकुल मत: "+n+(pollOpen(p)?(p.closes?"\nमतदान "+dateLabel(p.closes)+" तक खुला है":"\nमतदान अभी खुला है")+"\nऐप में जाकर अपना मत दें: "+appUrl():"\nमतदान बंद हो गया।")}
 function viewMatdan(){
@@ -2184,7 +2187,7 @@ function viewMatdan(){
             h("span",{style:"position:relative;display:flex;justify-content:space-between;gap:8px"},h("span",null,(sel?"✓ ":"")+o),h("b",null,c+" · "+pct+"%"))),
           voters.length?h("div",{class:"small muted",style:"margin:2px 4px 0"},voters.join(", ")):null)})),
       pend!=null&&mine!==pend?h("div",{class:"small",style:"margin-top:6px"},"⏳ आपका मत \""+p.opts[pend]+"\" भेजा गया है, अध्यक्ष के ऐप खोलने पर गिना जाएगा।"):open&&mine==null?h("div",{class:"small muted",style:"margin-top:6px"},"किसी विकल्प पर दबाकर अपना मत दें। बाद में बदल भी सकते हैं।"):null,
-      h("div",{class:"actions",style:"justify-content:flex-start;margin-top:10px"},waBtn(pollShareText(p),"📤 नतीजा शेयर करें"),
+      h("div",{class:"actions",style:"justify-content:flex-start;margin-top:10px"},open?waBtn(pollInviteText(p),"📤 WhatsApp पर भेजें"):null,waBtn(pollShareText(p),"📊 नतीजा शेयर करें"),
         S.admin?h("button",{class:"btn small ghost",type:"button",onclick:()=>{S.pollEdit=p.id;render(true)}},"✏️ बदलें"):null,
         S.admin?(open?confirmBtn("मतदान बंद करें","ghost",()=>save(d=>{const x=d.polls.find(z=>z.id===p.id);if(x)x.closed=true},"मतदान बंद: "+p.q)):confirmBtn("फिर से खोलें","ghost",()=>save(d=>{const x=d.polls.find(z=>z.id===p.id);if(x){x.closed=false;if(x.closes&&x.closes<today())x.closes=null}},"मतदान फिर खोला: "+p.q))):null,
         S.admin?confirmBtn("हटाएँ","danger",()=>save(d=>{d.polls=(d.polls||[]).filter(z=>z.id!==p.id)},"मतदान हटाया: "+p.q)):null));
