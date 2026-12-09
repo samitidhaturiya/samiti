@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Kalam:wght@400;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
-<script>try{var _s=localStorage.getItem("samiti_skin")||localStorage.getItem("samiti_defskin")||"rath";document.documentElement.dataset.skin=_s}catch(e){document.documentElement.dataset.skin="rath"}</script>
+<script>try{var _s=localStorage.getItem("samiti_skin")||localStorage.getItem("samiti_defskin")||"rath";document.documentElement.dataset.skin=_s;var _m=localStorage.getItem("samiti_mode");if(_m==="dark"||_m==="light")document.documentElement.dataset.mode=_m}catch(e){document.documentElement.dataset.skin="rath"}</script>
 <style>
 :root{
   --paper:#FFFDF7; --surface:#FFFFFF; --ink:#2A1A14; --muted:#75645A; --line:#E9DFCF;
@@ -62,6 +62,49 @@
 :root[data-skin="saaf"] body .bnav a.on i{background:rgba(247,226,122,.15)}
 :root[data-skin="saaf"] .alert{background:#FFD3C2;border:0;border-radius:4px;box-shadow:0 4px 8px rgba(0,0,0,.18);transform:rotate(-.6deg);color:#3A1A10}
 :root[data-skin="saaf"] .ledger .row.total .amt{font-family:"Kalam",cursive;font-weight:700}
+
+:root[data-skin="saaf"][data-mode="dark"]{color-scheme:dark;--paper:#2A2119;--surface:#33281D;--ink:#F3E7D0;--muted:#BFA98A;--line:#4A3A28;--haldi:#E9B94A;--haldi-soft:#4A3A1C;--ok:#7BCF94;--ok-soft:#1F3A28;--due:#FF9C8A;--due-soft:#47231E}
+:root[data-skin="saaf"][data-mode="dark"] body{background:#2A1B0E repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 9px,rgba(255,255,255,.02) 9px 10px,transparent 10px 16px)}
+:root[data-skin="saaf"][data-mode="dark"] header.top h1{color:#F3E7D0}
+:root[data-skin="saaf"][data-mode="dark"] .logo{border-color:#F3E7D0}
+:root[data-skin="saaf"][data-mode="dark"] .loginbtn,:root[data-skin="saaf"][data-mode="dark"] .skinbtn{background:#3A2C1E;color:#F3E7D0;box-shadow:0 2px 0 #150D06}
+:root[data-skin="saaf"][data-mode="dark"] main{background:#2A2119;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+:root[data-skin="saaf"][data-mode="dark"] h2{color:#F3D9A4}
+:root[data-skin="saaf"][data-mode="dark"] .card,:root[data-skin="saaf"][data-mode="dark"] .ledger,:root[data-skin="saaf"][data-mode="dark"] form.f,:root[data-skin="saaf"][data-mode="dark"] .item{background:#33281D;border-color:#4A3A28;box-shadow:0 2px 0 #1A120B;color:var(--ink)}
+:root[data-skin="saaf"][data-mode="dark"] .hero{border-color:#5C3D20;background:#1E3A2F}
+:root[data-skin="saaf"][data-mode="dark"] .tiles a{background:#33281D;border-color:#4A3A28;box-shadow:0 3px 0 #150D06;color:#F3E7D0}
+:root[data-skin="saaf"][data-mode="dark"] .btn{background:#2F5A49;color:#F1F4EE;box-shadow:0 3px 0 #13261D}
+:root[data-skin="saaf"][data-mode="dark"] .btn.ghost{background:#33281D;color:#F3E7D0;border-color:#5A4630;box-shadow:0 2px 0 #1A120B}
+:root[data-skin="saaf"][data-mode="dark"] .btn.danger{background:#33281D}
+:root[data-skin="saaf"][data-mode="dark"] input,:root[data-skin="saaf"][data-mode="dark"] textarea,:root[data-skin="saaf"][data-mode="dark"] select{background:#211A13;border-color:#5A4630;color:#F3E7D0}
+:root[data-skin="saaf"][data-mode="dark"] .alert{background:#4A2420;color:#FFDCD3}
+:root[data-skin="saaf"][data-mode="dark"] .upc .ev{background:#D9C873;color:#2B2117}
+:root[data-skin="saaf"][data-mode="dark"] .upc .ev:nth-child(2n){background:#D9A898}
+:root[data-skin="saaf"][data-mode="dark"] .upc .ev:nth-child(3n){background:#A9C9B0}
+:root[data-skin="saaf"][data-mode="dark"] .sheet{background:#2A2119;color:#F3E7D0}
+:root[data-skin="saaf"][data-mode="dark"] .pill,:root[data-skin="saaf"][data-mode="dark"] .chip{background:#3A2C1E;color:#F3E7D0}
+@media (prefers-color-scheme:dark){
+:root[data-skin="saaf"]:not([data-mode="light"]){color-scheme:dark;--paper:#2A2119;--surface:#33281D;--ink:#F3E7D0;--muted:#BFA98A;--line:#4A3A28;--haldi:#E9B94A;--haldi-soft:#4A3A1C;--ok:#7BCF94;--ok-soft:#1F3A28;--due:#FF9C8A;--due-soft:#47231E}
+:root[data-skin="saaf"]:not([data-mode="light"]) body{background:#2A1B0E repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 9px,rgba(255,255,255,.02) 9px 10px,transparent 10px 16px)}
+:root[data-skin="saaf"]:not([data-mode="light"]) header.top h1{color:#F3E7D0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .logo{border-color:#F3E7D0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .loginbtn,:root[data-skin="saaf"]:not([data-mode="light"]) .skinbtn{background:#3A2C1E;color:#F3E7D0;box-shadow:0 2px 0 #150D06}
+:root[data-skin="saaf"]:not([data-mode="light"]) main{background:#2A2119;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+:root[data-skin="saaf"]:not([data-mode="light"]) h2{color:#F3D9A4}
+:root[data-skin="saaf"]:not([data-mode="light"]) .card,:root[data-skin="saaf"]:not([data-mode="light"]) .ledger,:root[data-skin="saaf"]:not([data-mode="light"]) form.f,:root[data-skin="saaf"]:not([data-mode="light"]) .item{background:#33281D;border-color:#4A3A28;box-shadow:0 2px 0 #1A120B;color:var(--ink)}
+:root[data-skin="saaf"]:not([data-mode="light"]) .hero{border-color:#5C3D20;background:#1E3A2F}
+:root[data-skin="saaf"]:not([data-mode="light"]) .tiles a{background:#33281D;border-color:#4A3A28;box-shadow:0 3px 0 #150D06;color:#F3E7D0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .btn{background:#2F5A49;color:#F1F4EE;box-shadow:0 3px 0 #13261D}
+:root[data-skin="saaf"]:not([data-mode="light"]) .btn.ghost{background:#33281D;color:#F3E7D0;border-color:#5A4630;box-shadow:0 2px 0 #1A120B}
+:root[data-skin="saaf"]:not([data-mode="light"]) .btn.danger{background:#33281D}
+:root[data-skin="saaf"]:not([data-mode="light"]) input,:root[data-skin="saaf"]:not([data-mode="light"]) textarea,:root[data-skin="saaf"]:not([data-mode="light"]) select{background:#211A13;border-color:#5A4630;color:#F3E7D0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .alert{background:#4A2420;color:#FFDCD3}
+:root[data-skin="saaf"]:not([data-mode="light"]) .upc .ev{background:#D9C873;color:#2B2117}
+:root[data-skin="saaf"]:not([data-mode="light"]) .upc .ev:nth-child(2n){background:#D9A898}
+:root[data-skin="saaf"]:not([data-mode="light"]) .upc .ev:nth-child(3n){background:#A9C9B0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .sheet{background:#2A2119;color:#F3E7D0}
+:root[data-skin="saaf"]:not([data-mode="light"]) .pill,:root[data-skin="saaf"]:not([data-mode="light"]) .chip{background:#3A2C1E;color:#F3E7D0}
+}
 .tally{display:none}
 .upc{display:none}
 :root[data-skin="saaf"] .upc{display:block}
@@ -1826,8 +1869,9 @@ function applySkin(){
   const sk=currentSkin();const r=document.documentElement;
   if(r.dataset.skin!==sk)r.dataset.skin=sk;
   if(S.data&&S.data.defaultSkin)lsSet("samiti_defskin",S.data.defaultSkin);
-  const dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
-  const col={old:dark?"#8A4214":"#B0571A",rath:dark?"#6E140E":"#8B1E16",saaf:dark?"#121110":"#F4F5F2"}[sk];
+  const md=lsGet("samiti_mode");if(md==="dark"||md==="light")r.dataset.mode=md;else delete r.dataset.mode;
+  const sysDark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;const dark=md==="dark"||(md!=="light"&&sysDark);
+  const col={old:sysDark?"#8A4214":"#B0571A",rath:sysDark?"#6E140E":"#8B1E16",saaf:dark?"#2A1B0E":"#7A5230"}[sk];
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",col));
 }
 function closeSheet(){const x=document.getElementById("sheet");if(x)x.remove()}
@@ -1845,6 +1889,9 @@ function openSkinPicker(){
     h("span",{class:"sw"},h("span",{style:"background:"+c1}),h("span",{style:"background:"+c2})),
     h("span",null,h("b",null,name+(cur===k?" ✓":"")),h("small",null,desc))));
   const body=[h("p",{class:"small muted",style:"margin-top:0"},"यह रूप सिर्फ़ इस फ़ोन में बदलेगा। हिसाब पर कोई असर नहीं।"),...opts];
+  if(cur==="saaf"){const md=lsGet("samiti_mode")||"auto";
+    body.push(h("div",{class:"card",style:"margin-top:6px"},h("div",{style:"font-weight:700;margin-bottom:6px"},"🌙 चौपाल: दिन या रात"),
+      h("div",{class:"actions",style:"justify-content:flex-start"},[["auto","📱 फ़ोन के हिसाब से"],["light","☀️ हमेशा दिन"],["dark","🌙 हमेशा रात"]].map(([k,l])=>h("button",{class:"btn small "+(md===k?"":"ghost"),type:"button",onclick:()=>{lsSet("samiti_mode",k==="auto"?"":k);applySkin();closeSheet();openSkinPicker()}},l)))))}
   if(S.admin&&S.data)body.push(h("div",{class:"card",style:"margin-top:6px"},
     h("div",{style:"font-weight:700;margin-bottom:6px"},"सबके लिए शुरुआती रूप (अध्यक्ष)"),
     h("p",{class:"small muted",style:"margin:0 0 8px"},"जिस सदस्य ने ख़ुद रूप नहीं चुना, उसे यह दिखेगा। अभी: "+(SKINS.find(s=>s[0]===def)||[])[1]),
