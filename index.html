@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Yatra+One&family=Kalam:wght@400;700&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{var _s=localStorage.getItem("samiti_skin")||localStorage.getItem("samiti_defskin")||"rath";document.documentElement.dataset.skin=_s}catch(e){document.documentElement.dataset.skin="rath"}</script>
 <style>
 :root{
@@ -26,6 +26,54 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
+/* चौपाल (saaf) */
+:root[data-skin="saaf"]{color-scheme:light;--paper:#FDF3DC;--surface:#FFFAEE;--ink:#2B2117;--muted:#6E5A43;--line:#E3D2B0;--head:#26473A;--head-ink:#F1F4EE;--head-line:#8E6239;--bahi:#26473A;--haldi:#E0A21B;--haldi-soft:#FBEBC0;--ok:#2E7D4F;--ok-soft:#DFF0E3;--due:#B3261E;--due-soft:#FBE3DE}
+:root[data-skin="saaf"] body{background:#7A5230 repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px,rgba(255,255,255,.025) 9px 10px,transparent 10px 16px);font-size:17px}
+:root[data-skin="saaf"] body::before{background:#3E2915}
+:root[data-skin="saaf"] header.top{background:transparent;color:#FDF1D8;padding:16px 0 6px}
+:root[data-skin="saaf"] header.top h1{font-family:"Yatra One","Tiro Devanagari Hindi",serif;font-weight:400;font-size:1.3rem;color:#FDF1D8;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+:root[data-skin="saaf"] header.top .role{color:#E8D3AE;opacity:1}
+:root[data-skin="saaf"] .logo{border:3px solid #FDF1D8;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+:root[data-skin="saaf"] .loginbtn,:root[data-skin="saaf"] .skinbtn{background:#FDF1D8;color:#3E2915;border:0;box-shadow:0 2px 0 #3E2915}
+:root[data-skin="saaf"] main{background:#FDF3DC;border-radius:8px;margin:10px 8px 0;padding:18px 14px 20px;box-shadow:0 6px 16px rgba(0,0,0,.35);position:relative}
+:root[data-skin="saaf"] main::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#C0392B;box-shadow:0 2px 3px rgba(0,0,0,.45)}
+:root[data-skin="saaf"] h2{font-family:"Yatra One","Tiro Devanagari Hindi",serif;font-weight:400;font-size:1.2rem;color:#3E2915}
+:root[data-skin="saaf"] .card,:root[data-skin="saaf"] .ledger,:root[data-skin="saaf"] form.f,:root[data-skin="saaf"] .item{background:#FFFAEE;border:1px solid #E3D2B0;box-shadow:0 2px 0 #E3D2B0;border-radius:8px}
+:root[data-skin="saaf"] .hero{background:#26473A;color:#F1F4EE;border:10px solid #8E6239;border-radius:8px;box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 5px 12px rgba(0,0,0,.3);font-family:"Kalam",cursive}
+:root[data-skin="saaf"] .hero .l{font-family:"Kalam",cursive;font-size:1.05rem;color:#F1F4EE;opacity:.85}
+:root[data-skin="saaf"] .hero .big{font-family:"Kalam",cursive;font-weight:700;font-size:3.2rem;line-height:1.05;color:#fff}
+:root[data-skin="saaf"] .hero .big::after{content:"";display:block;height:3px;width:72%;background:rgba(241,244,238,.7);border-radius:3px;transform:rotate(-1deg);margin:4px 0 10px}
+:root[data-skin="saaf"] .hero .split div{background:transparent;border:1px dashed rgba(241,244,238,.35);border-radius:6px}
+:root[data-skin="saaf"] .hero .split b{font-family:"Kalam",cursive;font-size:1.12rem;white-space:nowrap}
+:root[data-skin="saaf"] .hero .duev{color:#FFB3A1}
+:root[data-skin="saaf"] .tally{display:flex;align-items:center;gap:10px;margin-top:10px;border-top:1px dashed rgba(241,244,238,.4);padding-top:8px;font-size:1rem}
+:root[data-skin="saaf"] .tally svg{flex:1;height:30px}
+:root[data-skin="saaf"] .tiles{grid-template-columns:repeat(3,1fr);gap:9px}
+:root[data-skin="saaf"] .tiles a{background:#FFFAEE;border:1px solid #E3D2B0;border-radius:8px;box-shadow:0 3px 0 #C9AE80;color:#2B2117;padding:10px 3px}
+:root[data-skin="saaf"] .tiles a i{font-size:1.5rem}
+:root[data-skin="saaf"] .btn{background:#26473A;color:#F1F4EE;border-radius:8px;box-shadow:0 3px 0 #15291F;font-weight:600}
+:root[data-skin="saaf"] .btn.ghost{background:#FFFAEE;color:#3E2915;border:1px solid #C9AE80;box-shadow:0 2px 0 #E3D2B0}
+:root[data-skin="saaf"] .btn.danger{background:#FFFAEE;color:var(--due);border:1px solid var(--due);box-shadow:none}
+:root[data-skin="saaf"] .btn.okb{background:#2E7D4F;color:#fff;box-shadow:0 3px 0 #1C4F31}
+:root[data-skin="saaf"] input,:root[data-skin="saaf"] textarea,:root[data-skin="saaf"] select{background:#fff;border-color:#D8C39C}
+:root[data-skin="saaf"] body .bnav{background:#3E2915;border-top:3px solid #8E6239;box-shadow:0 -4px 12px rgba(0,0,0,.3)}
+:root[data-skin="saaf"] body .bnav a{color:#D8C2A0}
+:root[data-skin="saaf"] body .bnav a.on{color:#F7E27A}
+:root[data-skin="saaf"] body .bnav a.on i{background:rgba(247,226,122,.15)}
+:root[data-skin="saaf"] .alert{background:#FFD3C2;border:0;border-radius:4px;box-shadow:0 4px 8px rgba(0,0,0,.18);transform:rotate(-.6deg);color:#3A1A10}
+:root[data-skin="saaf"] .ledger .row.total .amt{font-family:"Kalam",cursive;font-weight:700}
+.tally{display:none}
+.upc{display:none}
+:root[data-skin="saaf"] .upc{display:block}
+:root[data-skin="saaf"] .upc .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:4px}
+:root[data-skin="saaf"] .upc .ev{position:relative;display:block;padding:16px 12px 10px;font-size:.88rem;line-height:1.35;color:#2B2117;text-decoration:none;box-shadow:0 4px 8px rgba(0,0,0,.22);background:#FDF1A8;transform:rotate(-1.8deg)}
+:root[data-skin="saaf"] .upc .ev:nth-child(2n){background:#FFD3C2;transform:rotate(1.4deg)}
+:root[data-skin="saaf"] .upc .ev:nth-child(3n){background:#D6EEDB;transform:rotate(.8deg)}
+:root[data-skin="saaf"] .upc .ev::before{content:"";position:absolute;top:-6px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#C0392B;box-shadow:0 2px 2px rgba(0,0,0,.4)}
+:root[data-skin="saaf"] .upc .ev b{display:block;font-size:.95rem}
+:root[data-skin="saaf"] .upc .ev .when{display:block;font-family:"Kalam",cursive;font-weight:700;font-size:1.05rem;color:#B3261E}
+:root[data-skin="saaf"] .upc .ev small{display:block;color:#5B4630}
+
 @media (prefers-color-scheme:dark){
   :root{
     --paper:#181012; --surface:#22181A; --ink:#F3E9E0; --muted:#B3A49A; --line:#3A2C2E;
@@ -185,6 +233,7 @@ summary.btn::marker{content:""}
 .hero .split div{flex:1;border-radius:12px;padding:7px 10px;font-size:.8rem}
 .hero .split b{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums}
 :root[data-skin="rath"] .card,:root[data-skin="saaf"] .card,:root[data-skin="rath"] .ledger,:root[data-skin="saaf"] .ledger,:root[data-skin="rath"] form.f,:root[data-skin="saaf"] form.f{border-radius:18px}
+.focus-hl{box-shadow:0 0 0 3px var(--haldi)!important;background:var(--haldi-soft)!important}
 .av.ph,img.av{display:block!important;width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
 .avbig{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--haldi-soft)}
 .avs{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:5px}
@@ -210,39 +259,12 @@ summary.btn::marker{content:""}
 :root[data-skin="rath"] .hero .split b{color:var(--ink)}
 
 /* साफ़ और बड़ा */
-:root[data-skin="saaf"]{--paper:#F4F5F2;--surface:#FFFFFF;--ink:#161616;--muted:#5F5F5A;--line:#E1E2DC;--head:#E06A08;--head-ink:#161616;--head-line:#E06A08;--bahi:#161616;--haldi:#E06A08;--haldi-soft:#FFF0E0;--ok:#1E7A3C;--ok-soft:#E2F3E7;--due:#C4291C;--due-soft:#FDE6E3}
-:root[data-skin="saaf"] body{font-size:18.5px}
-:root[data-skin="saaf"] header.top{background:var(--paper);color:var(--ink);padding:14px 0 6px}
-:root[data-skin="saaf"] body::before{background:var(--paper)}
-:root[data-skin="saaf"] header.top h1{font-family:"Mukta",sans-serif;font-weight:700;font-size:1.15rem}
-:root[data-skin="saaf"] header.top .role{color:var(--muted);opacity:1}
-:root[data-skin="saaf"] .logo{border-radius:14px;border:0;width:50px;height:50px}
-:root[data-skin="saaf"] .loginbtn,:root[data-skin="saaf"] .skinbtn{color:var(--ink);border-color:var(--line)}
-:root[data-skin="saaf"] h2{font-family:"Mukta",sans-serif;font-weight:700;font-size:1.25rem}
-:root[data-skin="saaf"] main{padding-top:8px}
-:root[data-skin="saaf"] .hero{background:#E8740C;color:#fff}
-:root[data-skin="saaf"] .hero .big{font-weight:800;letter-spacing:-1px}
-:root[data-skin="saaf"] .hero .split div{background:rgba(255,255,255,.16)}
-:root[data-skin="saaf"] .btn{border-radius:14px;padding:12px 18px}
-:root[data-skin="saaf"] .btn.small{padding:7px 12px}
-:root[data-skin="saaf"] .bnav{left:10px;right:10px;bottom:10px;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
-:root[data-skin="saaf"] .bnav a.on{color:#C25A05}
-:root[data-skin="saaf"] .pill.post{background:var(--haldi-soft);color:#9A4300}
-:root[data-skin="saaf"] .fchips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-:root[data-skin="saaf"] .ledger .row.total .amt{font-family:"Mukta",sans-serif;font-weight:800}
 
 @media (prefers-color-scheme:dark){
   :root[data-skin="rath"]{--paper:#17100E;--surface:#221815;--ink:#F5EADF;--muted:#B8A698;--line:#3A2A24;--head:#6E140E;--head-ink:#FFEBD0;--bahi:#A32A1F;--haldi-soft:#3A2614;--ok:#6FCB8E;--ok-soft:#173023}
   :root[data-skin="rath"] .hero .split div{background:#2C201C}
   :root[data-skin="rath"] .bnav a.on{color:#FFB46B}
   :root[data-skin="rath"] .pill.post{background:#A32A1F}
-  :root[data-skin="saaf"]{--paper:#121110;--surface:#1D1B19;--ink:#F1EEE8;--muted:#A39C93;--line:#2E2B28;--head:#FF9A3D;--head-ink:#F1EEE8;--bahi:#F1EEE8;--haldi:#FF9A3D;--haldi-soft:#2E2216;--ok:#5CC47E;--ok-soft:#16301F;--due:#FF7A6B;--due-soft:#3A1A16}
-  :root[data-skin="saaf"] .btn{color:#121110}
-  :root[data-skin="saaf"] .btn.ghost,:root[data-skin="saaf"] .btn.danger{color:var(--ink)}
-  :root[data-skin="saaf"] .btn.danger{color:var(--due)}
-  :root[data-skin="saaf"] .hero{background:#FF9A3D;color:#1A1208}
-  :root[data-skin="saaf"] .bnav a.on{color:#FF9A3D}
-  :root[data-skin="saaf"] .pill.post{color:#FFB46B}
 }
 
 #print-area{display:none}
@@ -483,7 +505,13 @@ function meMember(){return (D().members||[]).find(m=>m.id===S.me)}
 function selfMember(){if(S.admin)return (D().members||[]).find(m=>m.post==="अध्यक्ष"&&isCurrent(m))||null;return meMember()}
 function limited(){if(S.admin)return false;return !S.full}
 const VIEWS=()=>limited()?[["mera","मेरा हिसाब"],["anurodh","पैसे जमा बताएँ"],["suchna","सूचना"],["matdan","मतदान"]]:[["saransh","सारांश"],...(S.data&&selfMember()?[["mera","मेरा हिसाब"]]:[]),["jama","मासिक जमा"],["anurodh",S.admin?"अनुरोध":"पैसे जमा बताएँ"],["sadasya","सदस्य"],["kharcha","खर्च"],["aay","आय"],...(canRokad()?[["rokad","रोकड़ बही"]]:[]),["bank","बैंक"],["rin","ऋण"],["baithak","बैठक"],["karya","कार्य"],["suchna","सूचना"],["chanda","चंदा"],["matdan","मतदान"],["dastavez","दस्तावेज़"],["varsh","साल का हिसाब"]];
-function readHash(){const v=(location.hash||"").slice(1);S.view=VIEWS().some(x=>x[0]===v)?v:VIEWS()[0][0]}
+function readHash(){let v=decodeURIComponent((location.hash||"").slice(1));S.focus=null;const ix=v.indexOf("-");if(ix>0){S.focus={v:v.slice(0,ix),id:v.slice(ix+1)};v=v.slice(0,ix)}
+  S.focusPoll=S.focus&&S.focus.v==="matdan"?S.focus.id:null;
+  if(S.focus&&S.focus.v==="chanda"&&S.fundFocusDone!==S.focus.id){S.fundOpen=S.focus.id;S.fundFocusDone=S.focus.id}
+  S.view=VIEWS().some(x=>x[0]===v)?v:VIEWS()[0][0]}
+function deepLink(v,id){return appUrl()+"#"+v+(id?"-"+id:"")}
+function applyFocus(){if(!S.focus)return;const el=document.querySelector('#app [data-fid="'+CSS.escape(S.focus.id)+'"]');if(!el)return;el.classList.add("focus-hl");
+  const key=location.hash;if(S.focusScrolled!==key){S.focusScrolled=key;[150,700].forEach(ms=>setTimeout(()=>{const e2=document.querySelector('#app [data-fid="'+CSS.escape(S.focus?S.focus.id:"")+'"]');if(e2)e2.scrollIntoView({block:"center"})},ms))}}
 window.addEventListener("hashchange",()=>{const prev=S.view;readHash();if(S.view!=="sadasya")S.detail=null;else if(prev==="sadasya"&&!S._keep)S.detail=null;render(true);window.scrollTo(0,0)});
 function renderTabs(){
   const t=document.getElementById("tabs");t.replaceChildren();
@@ -499,7 +527,7 @@ function viewSaransh(){
   const t=totals();const out=[];
   {const nc=newsCard();if(nc)out.push(nc)}
   {const ic=installCard();if(ic)out.push(ic)}
-  out.push(heroCard());{const tg=tileGrid();if(tg)out.push(tg)}
+  out.push(heroCard());{const up=upcomingSection();if(up)out.push(up)}{const tg=tileGrid();if(tg)out.push(tg)}
   {const br=backupReminder();if(br)out.push(br)}
   if(S.admin){const mx=Math.max(...partSizes().map(x=>x.pct));if(mx>=80)out.push(h("div",{class:"card",style:"margin-bottom:16px;border-left:5px solid var(--due)"},"⚠️ हिसाब की कोई जगह "+mx+"% भर गई है। सेटिंग में \"जगह कितनी भरी\" देखें।"))}
   out.push(h("section",null,h("div",{class:"ledger"},
@@ -1239,7 +1267,7 @@ function aayShareText(x){
   let t="💰 *"+(D().name||"समिति")+"*\n*समिति को आय*\n\n"+x.subject+"\nराशि: "+rs(x.amount)+"\nदिनांक: "+dateLabel(x.date);
   if(x.from)t+="\nकिससे: "+x.from;
   if(x.note)t+="\n\n"+x.note;
-  return t+"\n\nऐप में देखें: "+appUrl();
+  return t+"\n\nऐप में देखें: "+deepLink("aay",x.id);
 }
 function aayForm(x){
   const isNew=!x;x=x||{};
@@ -1275,7 +1303,7 @@ function aayForm(x){
 function aayCard(x){
   if(S.admin&&S.aayEdit===x.id)return aayForm(x);
   const files=x.files||[];
-  const card=h("div",{class:"card",style:"margin-bottom:10px;border-left:5px solid var(--ok)"},
+  const card=h("div",{class:"card","data-fid":x.id,style:"margin-bottom:10px;border-left:5px solid var(--ok)"},
     h("div",{style:"display:flex;justify-content:space-between;gap:10px;align-items:baseline"},
       h("div",{style:"font-weight:700;overflow-wrap:anywhere",text:x.subject}),
       h("span",{class:"amt",style:"color:var(--ok)"},"+ "+rs(x.amount))),
@@ -1507,7 +1535,7 @@ function tasksShareText(mid){
   s+="\nकुल "+list.length+" · ✅ पूरे "+done.length+" · ⏳ बाकी "+rest.length+"\n";
   if(done.length)s+="\n✅ *पूरे हुए:*\n"+done.map((t,i)=>(i+1)+". "+t.title+" ("+whoText(t)+")").join("\n")+"\n";
   if(rest.length)s+="\n⏳ *बाकी:*\n"+rest.map((t,i)=>(i+1)+". "+t.title+" ("+whoText(t)+")"+(t.status==="chalu"?" · चल रहा है":"")+(taskDue(t)?" · "+dateLabel(taskDue(t))+" तक":"")).join("\n")+"\n";
-  return s+"\nऐप में देखें: "+appUrl();
+  return s+"\nऐप में देखें: "+deepLink("karya");
 }
 function taskForm(t,presetMeeting){
   const isNew=!t;t=t||{};
@@ -1791,7 +1819,7 @@ function printPassbook(list){
 }
 
 // ----- रूप (skins) -----
-const SKINS=[["old","पुराना","अभी वाला: केसरिया पट्टी, ऊपर टैब",["#B0571A","#FFFDF7"]],["rath","रथ यात्रा","लाल रंग, रथ की पट्टी, नीचे बड़े बटन",["#8B1E16","#FBF6EC"]],["saaf","साफ़ और बड़ा","सफ़ेद, बड़े अक्षर, नीचे बड़े बटन",["#E8740C","#F4F5F2"]]];
+const SKINS=[["old","पुराना","अभी वाला: केसरिया पट्टी, ऊपर टैब",["#B0571A","#FFFDF7"]],["rath","रथ यात्रा","लाल रंग, रथ की पट्टी, नीचे बड़े बटन",["#8B1E16","#FBF6EC"]],["saaf","चौपाल","लकड़ी का बोर्ड, श्यामपट और पर्चियाँ",["#26473A","#7A5230"]]];
 const VICON={saransh:"🏠",jama:"💰",anurodh:"📨",sadasya:"👥",kharcha:"🧾",aay:"💵",rokad:"📒",bank:"🏦",rin:"🤝",baithak:"🗓️",karya:"📋",suchna:"📢",mera:"🙏",chanda:"🪔",matdan:"🗳️",dastavez:"📁",varsh:"📊"};
 function currentSkin(){const own=lsGet("samiti_skin");if(own&&SKINS.some(s=>s[0]===own))return own;const def=(S.data&&S.data.defaultSkin)||lsGet("samiti_defskin");return SKINS.some(s=>s[0]===def)?def:"rath"}
 function applySkin(){
@@ -1841,6 +1869,30 @@ function renderBnav(){
   }
   nav.replaceChildren(...items);
 }
+function sparkEl(){
+  if(currentSkin()!=="saaf"||!S.data)return null;
+  const act=(D().members||[]).filter(m=>memberActiveIn(m,S.monthNow));const paid=act.filter(m=>monthStatus(m,S.monthNow).paid>0).length;
+  const ns="http://www.w3.org/2000/svg";const svg=document.createElementNS(ns,"svg");const W=Math.max(1,act.length)*9+Math.floor(act.length/5)*6;
+  svg.setAttribute("viewBox","0 0 "+(W+4)+" 30");svg.setAttribute("preserveAspectRatio","xMinYMid meet");
+  let x=4;const ln=(x1,y1,x2,y2,c)=>{const l=document.createElementNS(ns,"line");l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2);l.setAttribute("stroke",c);l.setAttribute("stroke-width","2.4");l.setAttribute("stroke-linecap","round");svg.append(l)};
+  for(let i=0;i<act.length;i++){const on=i<paid;const c=on?"#F7E27A":"rgba(241,244,238,.25)";
+    if(i%5===4){ln(x-38,22,x-4,6,c);x+=12}else{ln(x,4+(i%2),x+(i%3===0?1:-1),26,c);x+=9}}
+  return h("div",{class:"tally"},h("span",null,monthLabel(S.monthNow).split(" ")[0]+" का जमा"),svg,h("b",null,paid+" / "+act.length));
+}
+function upcomingSection(){
+  if(currentSkin()!=="saaf"||!S.data)return null;
+  const td=today();const it=[];const full=!limited();
+  for(const x of D().meetings||[])if(x.date>=td)it.push({date:x.date,t:"समिति की बैठक",s:[x.time?fmtTime(x.time):"",x.place||""].filter(Boolean).join(" · "),href:full?"#baithak-"+x.id:null});
+  for(const p of polls())if(pollOpen(p)&&p.closes)it.push({date:p.closes,t:"मतदान बंद: "+p.q,s:Object.keys(p.votes||{}).length+" / "+(D().members||[]).filter(isCurrent).length+" ने मत दिया",href:"#matdan-"+p.id});
+  if(penCfg().on&&!isSkipped(S.monthNow)){const dd=dueDateOf(S.monthNow);if(dd>=td)it.push({date:dd,t:"मासिक राशि जमा करने की आखिरी तारीख़",s:"इसके बाद ₹"+penCfg().rate+" रोज़ विलम्ब शुल्क",href:limited()?"#anurodh":"#jama"})}
+  if(full)for(const l of loans())if(!l.closed&&l.dueDate&&l.dueDate>=td)it.push({date:l.dueDate,t:"ऋण वापसी: "+memberName(l.memberId),s:rs(l.amount)+" मूल",href:"#rin"});
+  for(const t of tasks())if(t.status!=="pura"&&t.due&&t.due>=td&&(full||(t.who||[]).includes(S.me)))it.push({date:t.due,t:"कार्य: "+t.title,s:whoText(t),href:full?"#karya":"#mera"});
+  it.sort((a,b)=>a.date.localeCompare(b.date));if(!it.length)return null;
+  const MO=["जन","फ़र","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"];
+  const dd=x=>{const n=dayDiff(td,x.date);return n===0?"आज":n===1?"कल":n+" दिन बाद"};
+  return h("section",{class:"upc"},h("h2",null,"चौपाल की पर्चियाँ"),h("div",{class:"notes"},it.slice(0,4).map(x=>h(x.href?"a":"div",{class:"ev",href:x.href||null},
+    h("b",{text:x.t}),h("span",{class:"when"},+x.date.slice(8,10)+" "+MO[+x.date.slice(5,7)-1]+" · "+dd(x)),x.s?h("small",{text:x.s}):null))));
+}
 function heroCard(){
   const t=totals();const bb=bankBal();const due=(D().members||[]).reduce((a,m)=>a+memberSummary(m).due,0);
   return h("div",{class:"hero"},
@@ -1848,10 +1900,10 @@ function heroCard(){
     h("div",{class:"split"},
       (bankList().length||bankInfo().name)?h("div",null,"🏦 बैंक में",h("b",null,rs(bb))):null,
       (bankList().length||bankInfo().name)?h("div",null,"💵 हाथ में",h("b",null,rs(t.bacha-bb))):null,
-      h("div",null,"⏳ लेना बाकी",h("b",{class:"duev"},rs(due)))));
+      h("div",null,"⏳ लेना बाकी",h("b",{class:"duev"},rs(due)))),sparkEl());
 }
 function tileGrid(){
-  if(currentSkin()!=="rath")return null;
+  if(currentSkin()!=="rath"&&currentSkin()!=="saaf")return null;
   const keys=VIEWS().map(x=>x[0]).filter(k=>k!=="saransh");
   const act=(D().members||[]).filter(m=>memberActiveIn(m,S.monthNow));
   const nx=(D().meetings||[]).filter(x=>x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -1925,7 +1977,7 @@ function receiptText(m,mos,o){
   t+="\nकुल राशि: *"+rs(amt)+"*";
   if(o.method)t+="\nकैसे: "+o.method;
   const due=memberSummary(m).due;t+="\n\n"+(due?"अभी बाकी: "+rs(due):"✓ अब कोई बाकी नहीं");
-  return t+"\n\nधन्यवाद 🙏\nअध्यक्ष";
+  return t+"\n\nधन्यवाद 🙏\nअध्यक्ष\n\nअपना हिसाब देखें: "+deepLink("mera");
 }
 function openReceipt(m,mos,o){
   const t=receiptText(m,mos,o);
@@ -1939,12 +1991,12 @@ function reminderText(m){
   if(due>amountFor(mo))t+="\nकुल बाकी: "+rs(due);
   if(pn)t+="\nविलम्ब शुल्क: "+rs(pn);
   if(mo>=penCfg().from&&penCfg().on)t+="\n\n"+penCfg().day+" तारीख़ के बाद ₹"+penCfg().rate+" रोज़ विलम्ब शुल्क लगता है।";
-  return t+"\nकृपया जल्दी जमा करें। धन्यवाद।\n\nऐप में देखें: "+appUrl();
+  return t+"\nकृपया जल्दी जमा करें। धन्यवाद।\n\nअपना हिसाब देखें: "+deepLink("mera");
 }
 function groupReminderText(mo,list){
   let t="🔔 *"+(D().name||"समिति")+"*\n*"+monthLabel(mo)+" की मासिक राशि की याद*\n\nइन सदस्यों की राशि अभी बाकी है:\n"+list.map((m,i)=>(i+1)+". "+m.name).join("\n");
   if(mo>=penCfg().from&&penCfg().on)t+="\n\n"+penCfg().day+" तारीख़ के बाद ₹"+penCfg().rate+" रोज़ विलम्ब शुल्क लगता है।";
-  return t+"\nकृपया जल्दी जमा करें। 🙏\n\nऐप में देखें: "+appUrl();
+  return t+"\nकृपया जल्दी जमा करें। 🙏\n\nअपना हिसाब देखें: "+deepLink("mera");
 }
 
 // ===== 6. फ़ोन में ऐप की तरह =====
@@ -2002,7 +2054,7 @@ function yearChart(Y){
 }
 function yearShareText(y,Y){
   return "📊 *"+(D().name||"समिति")+"*\n*साल "+y+" का हिसाब*\n\nसाल की शुरुआत में: "+rs(Y.opening)+"\nसाल में आया: "+rs(Y.tin)+"\n  • मासिक जमा: "+rs(Y.cat.jama)+(Y.cat.dand?"\n  • विलम्ब शुल्क: "+rs(Y.cat.dand):"")+(Y.cat.aay?"\n  • अन्य आय: "+rs(Y.cat.aay):"")+(Y.cat.byaj?"\n  • ब्याज: "+rs(Y.cat.byaj):"")+(Y.cat.loanBack?"\n  • ऋण वापस: "+rs(Y.cat.loanBack):"")+
-    "\nसाल में गया: "+rs(Y.tout)+"\n  • खर्च: "+rs(Y.cat.kharch)+(Y.cat.loanGiven?"\n  • ऋण दिया: "+rs(Y.cat.loanGiven):"")+"\nसाल के अंत में: *"+rs(Y.closing)+"*\n\nबैठकें: "+Y.meets.length+" · कार्य पूरे: "+Y.ts.filter(t=>t.status==="pura").length+"/"+Y.ts.length+"\n\nऐप में देखें: "+appUrl();
+    "\nसाल में गया: "+rs(Y.tout)+"\n  • खर्च: "+rs(Y.cat.kharch)+(Y.cat.loanGiven?"\n  • ऋण दिया: "+rs(Y.cat.loanGiven):"")+"\nसाल के अंत में: *"+rs(Y.closing)+"*\n\nबैठकें: "+Y.meets.length+" · कार्य पूरे: "+Y.ts.filter(t=>t.status==="pura").length+"/"+Y.ts.length+"\n\nऐप में देखें: "+deepLink("varsh");
 }
 function viewVarsh(){
   const cy=String(new Date().getFullYear());
@@ -2044,7 +2096,7 @@ function fundTot(f){const gin=(f.gifts||[]).reduce((t,g)=>t+(Number(g.amount)||0
 function fundShareText(f){const t=fundTot(f);
   let s="🪔 *"+(D().name||"समिति")+"*\n*"+f.name+" — चंदे का हिसाब*\n\nकुल चंदा: "+rs(t.gin)+(f.goal?" (लक्ष्य "+rs(f.goal)+")":"")+"\nकुल खर्च: "+rs(t.gout)+"\nबचा: *"+rs(t.bal)+"*\n\nचंदा देने वाले ("+(f.gifts||[]).length+"):\n"+(f.gifts||[]).slice().sort((a,b)=>b.amount-a.amount).map((g,i)=>(i+1)+". "+(g.mid?memberName(g.mid):g.name)+" — "+rs(g.amount)).join("\n");
   if((f.spends||[]).length)s+="\n\nखर्च:\n"+f.spends.map((x,i)=>(i+1)+". "+x.desc+" — "+rs(x.amount)).join("\n");
-  return s+"\n\nसभी का धन्यवाद 🙏\nऐप में देखें: "+appUrl()}
+  return s+"\n\nसभी का धन्यवाद 🙏\nऐप में देखें: "+deepLink("chanda",f.id)}
 function viewChanda(){
   const out=[];const list=funds().slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   if(S.fundOpen){const f=list.find(x=>x.id===S.fundOpen);if(f)return viewFund(f);S.fundOpen=null}
@@ -2153,11 +2205,13 @@ function processVotes(){
 }
 function pollInviteText(p){let i=0;
   return "🗳️ *नया मतदान – "+(D().name||"समिति")+"*\n\n*प्रश्न:* "+p.q+"\n"+p.opts.map(o=>o==null?null:(++i)+". "+o).filter(Boolean).join("\n")+
-    (p.closes?"\n\n*अंतिम तारीख़:* "+dateLabel(p.closes):"")+"\n\nअपना मत ऐप में लॉगिन करके दें:\n"+appUrl()}
+    (p.closes?"\n\n*अंतिम तारीख़:* "+dateLabel(p.closes):"")+"\n\nअपना मत देने के लिए यहाँ दबाएँ:\n"+pollLink(p)}
+function pollLink(p){return deepLink("matdan",p.id)}
 function pollShareText(p){const v=p.votes||{};const n=Object.keys(v).length;
-  return "🗳️ *"+(D().name||"समिति")+"*\n*मतदान: "+p.q+"*\n\n"+p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;return "• "+o+": "+c+" मत"+(n?" ("+Math.round(c/n*100)+"%)":"")}).filter(Boolean).join("\n")+"\n\nकुल मत: "+n+(pollOpen(p)?(p.closes?"\nमतदान "+dateLabel(p.closes)+" तक खुला है":"\nमतदान अभी खुला है")+"\nऐप में जाकर अपना मत दें: "+appUrl():"\nमतदान बंद हो गया।")}
+  return "🗳️ *"+(D().name||"समिति")+"*\n*मतदान: "+p.q+"*\n\n"+p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;return "• "+o+": "+c+" मत"+(n?" ("+Math.round(c/n*100)+"%)":"")}).filter(Boolean).join("\n")+"\n\nकुल मत: "+n+(pollOpen(p)?(p.closes?"\nमतदान "+dateLabel(p.closes)+" तक खुला है":"\nमतदान अभी खुला है")+"\nऐप में जाकर अपना मत दें: "+pollLink(p):"\nमतदान बंद हो गया।\nपूरा नतीजा: "+pollLink(p))}
 function viewMatdan(){
   const out=[];const list=polls().slice().sort((a,b)=>(b.created||"").localeCompare(a.created||""));
+  const fx=S.focusPoll?list.findIndex(p=>p.id===S.focusPoll):-1;if(fx>0)list.unshift(list.splice(fx,1)[0]);
   if(S.admin){
     const q=h("textarea",{required:true,placeholder:"जैसे: पहले नाली का काम हो या बैंच का?",maxlength:"300",style:"min-height:70px"});
     const opts=h("textarea",{placeholder:"हर लाइन में एक विकल्प\nनाली का काम\nबैंच का काम",style:"min-height:90px"});
@@ -2176,7 +2230,7 @@ function viewMatdan(){
     const myId=S.admin?(S.me||"_admin"):S.me;const mine=v[myId]!=null?v[myId]:null;const pend=S.admin?null:myPendingVote(p);
     const elig=(D().members||[]).filter(isCurrent).length;
     if(S.admin&&S.pollEdit===p.id){out.push(pollEditForm(p));continue}
-    const card=h("div",{class:"card",style:"margin-bottom:12px;border-left:5px solid var(--"+(open?"haldi":"line")+")"},
+    const card=h("div",{class:"card","data-fid":p.id,style:"margin-bottom:12px;border-left:5px solid var(--"+(open?"haldi":"line")+")"},
       h("div",{style:"display:flex;justify-content:space-between;gap:8px;align-items:flex-start"},h("b",{style:"font-size:1.05rem",text:p.q}),h("span",{class:"pill "+(open?"ok":"neutral")},open?"खुला":"बंद")),
       h("div",{class:"meta"},"शुरू "+dateLabel(p.created)+(p.closes?" · "+dateLabel(p.closes)+" तक":"")+" · "+total+" / "+elig+" ने मत दिया"),
       h("div",{style:"margin-top:10px;display:grid;gap:8px"},p.opts.map((o,i)=>{if(o==null)return null;const c=Object.values(v).filter(x=>x===i).length;const pct=total?Math.round(c/total*100):0;
@@ -2337,7 +2391,7 @@ function viewMemberDetail(m){
   if(S.admin)out.push(h("section",null,h("button",{class:"btn",type:"button",onclick:()=>printPassbook([m])},"📄 "+m.name+" की पासबुक (PDF / प्रिंट)")));
   return out;
 }
-function viewMera(){const m=selfMember();if(m){const nc=newsCard();const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=S.admin?[]:polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [nc,ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
+function viewMera(){const m=selfMember();if(m){const nc=newsCard();const upc=limited()?upcomingSection():null;const ts=myTasksSection(m);const v=viewMemberDetail(m);const ic=installCard();const op=S.admin?[]:polls().filter(p=>pollOpen(p)&&(p.votes||{})[m.id]==null&&myPendingVote(p)==null);const pc=op.length?h("a",{href:"#matdan",class:"card",style:"display:block;margin-bottom:16px;border-left:5px solid var(--haldi);color:inherit;text-decoration:none"},"🗳️ "+op.length+" मतदान में आपका मत बाकी है ›"):null;return [nc,upc,ic,pc,ts,...v].filter(Boolean)}return [h("div",{class:"empty"},"आपका नाम सदस्य सूची में नहीं मिला। अध्यक्ष से बात करें।")]}
 function viewSadasya(){
   const all=D().members||[];
   if(S.detail){const dm=all.find(x=>x.id===S.detail);if(dm)return viewMemberDetail(dm);S.detail=null}
@@ -2574,7 +2628,7 @@ function meetingCard(x,highlight){
       h("div",{class:"actions",style:"justify-content:flex-start"},h("button",{class:"btn",type:"submit"},"सेव करें"),
         h("button",{class:"btn ghost",type:"button",onclick:()=>{S.meetEdit=null;render(true)}},"रद्द करें")));
   }
-  const card=h("div",{class:"card"+(highlight?" next-meet":""),style:"margin-bottom:10px"},
+  const card=h("div",{class:"card"+(highlight?" next-meet":""),"data-fid":x.id,style:"margin-bottom:10px"},
     h("div",{class:"title",style:"font-weight:700"},dateLabel(x.date)+(x.time?", "+fmtTime(x.time):"")),
     x.place?h("div",{class:"meta",text:"जगह: "+x.place}):null,
     x.agenda?h("div",{style:"margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere",text:x.agenda}):null);
@@ -2677,16 +2731,16 @@ async function shareText(t){
   else copyText(t);
 }
 function waBtn(text,label){return h("button",{class:"btn small okb",type:"button",onclick:()=>shareText(text)},label||"📤 शेयर करें")}
-function noticeShareText(n){return "📢 *"+(D().name||"समिति")+"*\nसूचना · "+dateLabel(n.date)+"\n\n"+n.text+"\n\nऐप में देखें: "+appUrl()}
+function noticeShareText(n){return "📢 *"+(D().name||"समिति")+"*\nसूचना · "+dateLabel(n.date)+"\n\n"+n.text+"\n\nऐप में देखें: "+deepLink("suchna",n.id)}
 function meetingShareText(x){
   let t="🙏 *"+(D().name||"समिति")+"*\n*बैठक की सूचना*\n\n📅 "+dateLabel(x.date)+(x.time?", "+fmtTime(x.time):"");
   if(x.place)t+="\n📍 "+x.place;
   if(x.agenda)t+="\n\nविषय:\n"+x.agenda;
   if(x.decision)t+="\n\nलिया गया निर्णय:\n"+x.decision;
-  return t+"\n\nऐप में देखें: "+appUrl();
+  return t+"\n\nऐप में देखें: "+deepLink("baithak",x.id);
 }
 function noticeCard(n){
-  return h("div",{class:"card notice"},h("div",{class:"meta",style:"margin-bottom:4px"},dateLabel(n.date)),h("div",{text:n.text}),
+  return h("div",{class:"card notice","data-fid":n.id},h("div",{class:"meta",style:"margin-bottom:4px"},dateLabel(n.date)),h("div",{text:n.text}),
     h("div",{class:"actions",style:"margin-top:8px;justify-content:flex-start"},waBtn(noticeShareText(n)),
       S.admin?confirmBtn("हटाएँ","danger",()=>save(d=>{d.notices=d.notices.filter(y=>y.id!==n.id)},"सूचना हटाई")):null));
 }
@@ -2777,7 +2831,7 @@ function render(force){
   if(!S.exists)return plain(viewSetup());
   readHash();tabsEl.style.display="";bn.style.visibility="";renderTabs();renderBnav();
   const fn={varsh:viewVarsh,chanda:viewChanda,matdan:viewMatdan,dastavez:viewDastavez,karya:viewKarya,bank:viewBank,rokad:viewRokad,aay:viewAay,rin:viewRin,mera:viewMera,saransh:viewSaransh,jama:viewJama,anurodh:viewAnurodh,sadasya:viewSadasya,kharcha:viewKharcha,baithak:viewBaithak,suchna:viewSuchna}[S.view];
-  app.replaceChildren(...dueAlerts(),...fn());
+  app.replaceChildren(...dueAlerts(),...fn());applyFocus();
   if(!S.admin&&S.me&&getSeen()){const mv={suchna:"suchna",matdan:"matdan",kharcha:"kharcha",baithak:"baithak",karya:"tippani"}[S.view];if(mv)markSeen([mv])}
 }
 
